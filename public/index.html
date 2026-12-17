@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZ BATTLE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050b18;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #0b1730;
+    border-bottom: 1px solid #153d78;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: #28aaff;
+    letter-spacing: 2px;
+}
+
+.status {
+    color: #42ffb0;
+    font-size: 12px;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(135deg, #102d61, #071326);
+    border: 1px solid #1765bd;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #087bff22;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: #40b5ff;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #a8c7e9;
+}
+
+.section-title {
+    margin: 30px 0 15px;
+    color: #65bdff;
+    letter-spacing: 1px;
+}
+
+.modes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.card {
+    background: #0c1930;
+    border: 1px solid #1c467e;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.card h3 {
+    color: #42b6ff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #9db4d1;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #087bff, #00b8ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stat {
+    text-align: center;
+    background: #0c1930;
+    border: 1px solid #1c467e;
+    border-radius: 12px;
+    padding: 18px 5px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    color: #40b5ff;
+}
+
+.stat span {
+    font-size: 11px;
+    color: #9db4d1;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #58718f;
+    font-size: 12px;
+}
+
+@media(max-width: 500px) {
+    .modes {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚡ QUIZ BATTLE</div>
+    <div>
+    <a href="/auth.html" style="color:#40b5ff;text-decoration:none;font-weight:bold;">
+        LOGIN / REGISTER
+    </a>
+</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <h1>READY TO BATTLE?</h1>
+        <p>Challenge your knowledge. Earn XP. Become a champion.</p>
+    </section>
+
+    <h2 class="section-title">GAME MODES</h2>
+
+    <section class="modes">
+        <div class="card">
+            <h3>🎯 SOLO MODE</h3>
+            <p>Train your brain and beat your personal best.</p>
+            <button onclick="location.href='/solo.html'">PLAY SOLO</button>
+        </div>
+
+        <div class="card">
+            <h3>⚔️ MULTIPLAYER</h3>
+            <p>Challenge other players in real-time battles.</p>
+            <button onclick="alert('Multiplayer coming soon!')">FIND MATCH</button>
+        </div>
+    </section>
+
+    <h2 class="section-title">PLAYER OVERVIEW</h2>
+
+    <section class="stats">
+        <div class="stat">
+            <strong>1</strong>
+            <span>LEVEL</span>
+        </div>
+
+        <div class="stat">
+            <strong>0</strong>
+            <span>XP</span>
+        </div>
+
+        <div class="stat">
+            <strong>0</strong>
+            <span>WINS</span>
+        </div>
+    </section>
+
+    <h2 class="section-title">SELECT DIFFICULTY</h2>
+
+    <section class="card">
+        <button onclick="alert('Easy selected!')">🟢 EASY</button>
+        <button onclick="alert('Medium selected!')">🟡 MEDIUM</button>
+        <button onclick="alert('Hard selected!')">🔴 HARD</button>
+    </section>
+
+</main>
+
+<footer>
+    QUIZ BATTLE © 2026 — BUILT FOR CHAMPIONS
+</footer>
+
+</body>
+</html>

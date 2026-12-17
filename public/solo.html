@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZ BATTLE - Solo</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;padding:20px;
+background:radial-gradient(circle at top,#12366d,#050b18 70%);
+font-family:Arial;color:white;display:grid;place-items:center
+}
+.panel{
+width:100%;max-width:600px;background:#0b1830;
+border:1px solid #167ce0;border-radius:18px;padding:25px;
+box-shadow:0 0 35px #007bff33
+}
+h1{text-align:center;color:#35b5ff}
+.info{display:flex;justify-content:space-between;color:#91caff;margin:20px 0}
+#question{font-size:21px;margin:25px 0}
+.answers{display:grid;gap:12px}
+.answers button,.action{
+padding:15px;background:#102c50;color:white;
+border:1px solid #167ce0;border-radius:9px;font-size:15px
+}
+.answers button:disabled{opacity:.7}
+.answers button.correct{background:#087c50}
+.answers button.wrong{background:#9c2637}
+#feedback{text-align:center;min-height:25px;margin:15px}
+.action{width:100%;background:#087bff;margin-top:15px}
+a{color:#72caff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>⚡ SOLO ARENA</h1>
+<div class="info">
+<span id="progress">QUESTION 1/10</span>
+<span id="score">SCORE: 0</span>
+<span id="timer">20s</span>
+</div>
+<h2 id="question">Loading question...</h2>
+<div class="answers" id="answers"></div>
+<div id="feedback"></div>
+<button class="action" id="next" hidden onclick="nextQuestion()">NEXT QUESTION</button>
+<button class="action" id="restart" hidden onclick="startGame()">PLAY AGAIN</button>
+<p style="text-align:center;margin-top:22px">
+<a href="/dashboard.html">← BACK TO DASHBOARD</a>
+</p>
+</div>
+
+<script>
+const questions=[
+{q:"What is the capital of the Philippines?",a:["Cebu","Manila","Davao","Baguio"],c:1},
+{q:"How many sides does a hexagon have?",a:["5","6","7","8"],c:1},
+{q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Saturn"],c:1},
+{q:"What is 12 × 8?",a:["86","94","96","108"],c:2},
+{q:"Which animal is the largest mammal?",a:["Elephant","Blue whale","Giraffe","Shark"],c:1},
+{q:"How many days are in a leap year?",a:["364","365","366","367"],c:2},
+{q:"What gas do plants absorb?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:2},
+{q:"What is the opposite of ancient?",a:["Old","Modern","Historic","Past"],c:1},
+{q:"How many colors are in a rainbow?",a:["5","6","7","8"],c:2},
+{q:"Which is the closest star to Earth?",a:["Sirius","Sun","Polaris","Vega"],c:1}
+];
+
+let index=0,score=0,time=20,clock=null,locked=false;
+
+async function checkLogin(){
+try{
+const r=await fetch("/api/me");
+if(!r.ok){location.href="/auth.html";return false;}
+return true;
+}catch(e){location.href="/auth.html";return false;}
+}
+
+function startGame(){
+clearInterval(clock);
+index=0;score=0;
+document.getElementById("restart").hidden=true;
+showQuestion();
+}
+
+function showQuestion(){
+locked=false;time=20;
+const q=questions[index];
+document.getElementById("progress").textContent=`QUESTION ${index+1}/10`;
+document.getElementById("score").textContent=`SCORE: ${score}`;
+document.getElementById("timer").textContent="20s";
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").hidden=true;
+const box=document.getElementById("answers");
+box.innerHTML="";
+q.a.forEach((answer,i)=>{
+const b=document.createElement("button");
+b.textContent=answer;
+b.onclick=()=>answerQuestion(i);
+box.appendChild(b);
+});
+clock=setInterval(()=>{
+time--;
+document.getElementById("timer").textContent=time+"s";
+if(time<=0)answerQuestion(-1);
+},1000);
+}
+
+function answerQuestion(choice){
+if(locked)return;
+locked=true;clearInterval(clock);
+const correct=questions[index].c;
+const buttons=document.querySelectorAll(".answers button");
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===correct)b.classList.add("correct");
+else if(i===choice)b.classList.add("wrong");
+});
+if(choice===correct)score++;
+document.getElementById("score").textContent=`SCORE: ${score}`;
+document.getElementById("feedback").textContent=
+choice===correct?"CORRECT! +1 POINT":"TIME'S UP OR INCORRECT!";
+if(index===questions.length-1){
+document.getElementById("next").hidden=true;
+document.getElementById("feedback").textContent+=` FINAL SCORE: ${score}/10`;
+document.getElementById("restart").hidden=false;
+}else{
+document.getElementById("next").hidden=false;
+}
+}
+
+function nextQuestion(){
+if(index<questions.length-1){index++;showQuestion();}
+}
+
+checkLogin().then(ok=>{if(ok)startGame();});
+</script>
+</body>
+</html>

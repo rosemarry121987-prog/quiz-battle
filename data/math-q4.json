@@ -1,0 +1,512 @@
+[
+  {
+    "id": "mq4_001",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_range",
+    "difficulty": "easy",
+    "question": "Find the range of 3, 5, 7, 9, and 11.",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "Range = highest value - lowest value = 11 - 3 = 8."
+  },
+  {
+    "id": "mq4_002",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_range",
+    "difficulty": "medium",
+    "question": "The data set is 12, 18, 15, 21, 14, and 25. What is its range?",
+    "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "answer": 2,
+    "explanation": "The highest value is 25 and the lowest is 12. Range = 13."
+  },
+  {
+    "id": "mq4_003",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_range",
+    "difficulty": "hard",
+    "question": "A data set has a range of 18. Its lowest value is 7. What is its highest value?",
+    "options": [
+      "11",
+      "18",
+      "25",
+      "26"
+    ],
+    "answer": 2,
+    "explanation": "Highest value = lowest value + range = 7 + 18 = 25."
+  },
+  {
+    "id": "mq4_004",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_mean_deviation",
+    "difficulty": "easy",
+    "question": "Find the mean of 2, 4, and 6.",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "The mean is (2 + 4 + 6) ÷ 3 = 4."
+  },
+  {
+    "id": "mq4_005",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_mean_deviation",
+    "difficulty": "medium",
+    "question": "Find the mean absolute deviation of 2, 4, and 6.",
+    "options": [
+      "1",
+      "4/3",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "The mean is 4. The absolute deviations are 2, 0, and 2. Their mean is 4/3."
+  },
+  {
+    "id": "mq4_006",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_mean_deviation",
+    "difficulty": "hard",
+    "question": "The mean of 4, 6, 8, and 10 is 7. What is the mean absolute deviation?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The absolute deviations are 3, 1, 1, and 3. Their mean is 8 ÷ 4 = 2."
+  },
+  {
+    "id": "mq4_007",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_standard_deviation",
+    "difficulty": "easy",
+    "question": "What does standard deviation describe?",
+    "options": [
+      "The largest value only",
+      "How spread out data values are",
+      "The number of data values",
+      "The middle value"
+    ],
+    "answer": 1,
+    "explanation": "Standard deviation measures how spread out values are from the mean."
+  },
+  {
+    "id": "mq4_008",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_standard_deviation",
+    "difficulty": "medium",
+    "question": "What is the population standard deviation of 4, 4, 4, and 4?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Every value equals the mean, so all deviations are zero."
+  },
+  {
+    "id": "mq4_009",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_standard_deviation",
+    "difficulty": "hard",
+    "question": "Find the population standard deviation of 2, 4, and 6. Round to two decimal places.",
+    "options": [
+      "1.00",
+      "1.63",
+      "2.00",
+      "2.45"
+    ],
+    "answer": 1,
+    "explanation": "The mean is 4. The squared deviations are 4, 0, and 4. Population variance = 8/3. Its square root is approximately 1.63."
+  },
+  {
+    "id": "mq4_010",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_graphs",
+    "difficulty": "easy",
+    "question": "Which graph is best for comparing quantities in different categories?",
+    "options": [
+      "Bar graph",
+      "Line graph",
+      "Circle graph",
+      "Scatter plot"
+    ],
+    "answer": 0,
+    "explanation": "A bar graph compares quantities across categories."
+  },
+  {
+    "id": "mq4_011",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_graphs",
+    "difficulty": "medium",
+    "question": "A line graph shows sales increasing from 10 to 25 units. What is the increase?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "answer": 1,
+    "explanation": "The increase is 25 - 10 = 15 units."
+  },
+  {
+    "id": "mq4_012",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_graphs",
+    "difficulty": "hard",
+    "question": "A circle graph represents 200 students. If 30% chose basketball, how many students chose basketball?",
+    "options": [
+      "30",
+      "40",
+      "60",
+      "80"
+    ],
+    "answer": 2,
+    "explanation": "30% of 200 = 0.30 × 200 = 60 students."
+  },
+  {
+    "id": "mq4_013",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_primary_secondary",
+    "difficulty": "easy",
+    "question": "Which is an example of primary data?",
+    "options": [
+      "A survey you personally conduct",
+      "A published textbook table",
+      "A newspaper article",
+      "A government report written by others"
+    ],
+    "answer": 0,
+    "explanation": "Primary data is collected firsthand by the researcher."
+  },
+  {
+    "id": "mq4_014",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_primary_secondary",
+    "difficulty": "medium",
+    "question": "A student uses a published census report for a project. What type of data is this?",
+    "options": [
+      "Primary data",
+      "Secondary data",
+      "Experimental data",
+      "Unrecorded data"
+    ],
+    "answer": 1,
+    "explanation": "A published report created by another source is secondary data."
+  },
+  {
+    "id": "mq4_015",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_primary_secondary",
+    "difficulty": "hard",
+    "question": "A researcher interviews 50 residents and also studies an existing government report. Which statement is correct?",
+    "options": [
+      "Both sources are primary data",
+      "Both sources are secondary data",
+      "The interviews are primary and the report is secondary",
+      "The interviews are secondary and the report is primary"
+    ],
+    "answer": 2,
+    "explanation": "The interviews are firsthand information, while the existing report was previously collected."
+  },
+  {
+    "id": "mq4_016",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_experimental_probability",
+    "difficulty": "easy",
+    "question": "A coin is tossed 20 times and lands on heads 12 times. What is the experimental probability of heads?",
+    "options": [
+      "1/5",
+      "1/2",
+      "3/5",
+      "4/5"
+    ],
+    "answer": 2,
+    "explanation": "Experimental probability = 12/20 = 3/5."
+  },
+  {
+    "id": "mq4_017",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_experimental_probability",
+    "difficulty": "medium",
+    "question": "A spinner lands on blue 18 times in 60 spins. What is the experimental probability of blue?",
+    "options": [
+      "1/5",
+      "3/10",
+      "1/2",
+      "3/5"
+    ],
+    "answer": 1,
+    "explanation": "18/60 simplifies to 3/10."
+  },
+  {
+    "id": "mq4_018",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_experimental_probability",
+    "difficulty": "hard",
+    "question": "A basketball player makes 42 shots out of 60 attempts. Based on this result, how many shots would be expected to be made in 100 attempts?",
+    "options": [
+      "60",
+      "65",
+      "70",
+      "75"
+    ],
+    "answer": 2,
+    "explanation": "The experimental rate is 42/60 = 0.7. Then 0.7 × 100 = 70."
+  },
+  {
+    "id": "mq4_019",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_theoretical_probability",
+    "difficulty": "easy",
+    "question": "What is the probability of getting heads when tossing a fair coin?",
+    "options": [
+      "0",
+      "1/4",
+      "1/2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "There is one favorable outcome out of two equally likely outcomes."
+  },
+  {
+    "id": "mq4_020",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_theoretical_probability",
+    "difficulty": "medium",
+    "question": "What is the probability of rolling an even number on a fair six-sided die?",
+    "options": [
+      "1/6",
+      "1/3",
+      "1/2",
+      "2/3"
+    ],
+    "answer": 2,
+    "explanation": "The even outcomes are 2, 4, and 6. Probability = 3/6 = 1/2."
+  },
+  {
+    "id": "mq4_021",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_theoretical_probability",
+    "difficulty": "hard",
+    "question": "A bag contains 4 red, 3 blue, and 5 green marbles. What is the probability of selecting a marble that is not green?",
+    "options": [
+      "5/12",
+      "7/12",
+      "1/2",
+      "2/3"
+    ],
+    "answer": 1,
+    "explanation": "There are 7 non-green marbles out of 12 total, so the probability is 7/12."
+  },
+  {
+    "id": "mq4_022",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_sample_space",
+    "difficulty": "easy",
+    "question": "What is the sample space when tossing one coin?",
+    "options": [
+      "Heads only",
+      "Tails only",
+      "Heads and tails",
+      "1 and 2"
+    ],
+    "answer": 2,
+    "explanation": "The possible outcomes are heads and tails."
+  },
+  {
+    "id": "mq4_023",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_sample_space",
+    "difficulty": "medium",
+    "question": "How many possible outcomes are there when rolling one standard six-sided die?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "The outcomes are 1, 2, 3, 4, 5, and 6."
+  },
+  {
+    "id": "mq4_024",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_sample_space",
+    "difficulty": "hard",
+    "question": "A coin is tossed and a four-sided spinner numbered 1 to 4 is spun. How many outcomes are in the sample space?",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "There are 2 coin outcomes and 4 spinner outcomes. 2 × 4 = 8."
+  },
+  {
+    "id": "mq4_025",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_counting",
+    "difficulty": "easy",
+    "question": "A student has 3 shirts and 2 pairs of pants. How many different outfits can be made using one shirt and one pair of pants?",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "By the multiplication principle, 3 × 2 = 6 outfits."
+  },
+  {
+    "id": "mq4_026",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_counting",
+    "difficulty": "medium",
+    "question": "A menu offers 4 main dishes and 3 drinks. How many different meal combinations are possible?",
+    "options": [
+      "7",
+      "9",
+      "12",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "Multiply the choices: 4 × 3 = 12 combinations."
+  },
+  {
+    "id": "mq4_027",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_counting",
+    "difficulty": "hard",
+    "question": "A code has two digits. Each digit can be 0 through 9, and digits may repeat. How many different codes are possible?",
+    "options": [
+      "20",
+      "50",
+      "90",
+      "100"
+    ],
+    "answer": 3,
+    "explanation": "There are 10 choices for each digit: 10 × 10 = 100."
+  },
+  {
+    "id": "mq4_028",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_combined_events",
+    "difficulty": "easy",
+    "question": "A coin is tossed and a die is rolled. How many possible combined outcomes are there?",
+    "options": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "There are 2 coin outcomes and 6 die outcomes. 2 × 6 = 12."
+  },
+  {
+    "id": "mq4_029",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_combined_events",
+    "difficulty": "medium",
+    "question": "A coin is tossed and a fair die is rolled. What is the probability of getting heads and a 4?",
+    "options": [
+      "1/6",
+      "1/8",
+      "1/12",
+      "1/2"
+    ],
+    "answer": 2,
+    "explanation": "The events are independent: 1/2 × 1/6 = 1/12."
+  },
+  {
+    "id": "mq4_030",
+    "subject": "mathematics",
+    "grade": 8,
+    "quarter": "math_q4",
+    "categoryId": "math_combined_events",
+    "difficulty": "hard",
+    "question": "Two fair six-sided dice are rolled. What is the probability that both show an even number?",
+    "options": [
+      "1/4",
+      "1/3",
+      "1/2",
+      "2/3"
+    ],
+    "answer": 0,
+    "explanation": "Each die has probability 3/6 = 1/2 of showing an even number. Multiply: 1/2 × 1/2 = 1/4."
+  }
+]

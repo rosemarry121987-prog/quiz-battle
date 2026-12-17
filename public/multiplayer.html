@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIZ BATTLE | Multiplayer Arena</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:18px;
+ font-family:Arial,sans-serif;color:#28385d;
+ background:linear-gradient(145deg,#dff7ff,#f1edff 55%,#fff0df);
+}
+.container{max-width:650px;margin:22px auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:20px;font-weight:1000;color:#3978ff}
+.back{
+ text-decoration:none;background:white;color:#52658d;
+ padding:11px 14px;border-radius:14px;font-weight:bold;
+ box-shadow:0 4px 0 #d4e0f5;
+}
+.hero{text-align:center;margin-bottom:24px}
+.mascot{font-size:65px}
+h1{color:#3978ff;font-size:30px;margin:7px 0}
+.subtitle{color:#8492b0;font-weight:bold;font-size:13px}
+.panel{
+ background:white;border:4px solid white;border-radius:24px;
+ padding:23px;margin:17px 0;
+ box-shadow:0 7px 0 #d4e1ff;
+}
+.panel h2,.panel h3{color:#435987;margin:0 0 10px}
+.panel p{color:#8997b3;font-size:13px;line-height:1.5}
+.icon{font-size:35px;margin-bottom:10px}
+button{
+ width:100%;padding:15px;margin-top:12px;
+ border:0;border-radius:15px;
+ background:linear-gradient(100deg,#4388ff,#48cfff);
+ color:white;font-weight:1000;font-size:15px;cursor:pointer;
+ box-shadow:0 5px 0 #2862c7;
+}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #2862c7}
+input{
+ width:100%;padding:15px;margin:10px 0;
+ border:2px solid #dce6ff;border-radius:14px;
+ background:#f5f8ff;color:#35476e;
+ font-size:19px;text-align:center;font-weight:1000;
+ letter-spacing:4px;outline:none;text-transform:uppercase;
+}
+input:focus{border-color:#76a9ff}
+#message{
+ text-align:center;color:#5278bb;font-size:13px;
+ font-weight:bold;min-height:24px;margin:14px 0;
+}
+#lobby[hidden]{display:none}
+#lobby{border-color:#dce7ff}
+.room-code{
+ background:#eaf2ff;border:2px dashed #8bb3ff;
+ border-radius:17px;padding:17px;text-align:center;
+ margin:15px 0;
+}
+.room-code small{display:block;color:#8292b1;font-weight:bold;font-size:11px}
+.room-code strong{
+ display:block;color:#3978ff;font-size:30px;
+ letter-spacing:7px;margin-top:7px;
+}
+.player{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:14px;margin-top:9px;
+ background:#f3f7ff;border:2px solid #e3ebff;
+ border-radius:14px;font-weight:bold;color:#435987;
+}
+.host{
+ color:#bd8616;background:#fff4cf;
+ padding:6px 9px;border-radius:10px;font-size:11px;
+}
+#players{margin-top:12px}
+#startButton{background:linear-gradient(100deg,#ffb84d,#ff8b67);box-shadow:0 5px 0 #d8783c}
+.footer{text-align:center;color:#9aa6bf;font-size:11px;margin-top:25px}
+@media(max-width:450px){
+ body{padding:13px}
+ .panel{padding:18px}
+ h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="logo">🎮 QUIZ BATTLE</div>
+ <a class="back" href="/dashboard.html">← HOME</a>
+</header>
+
+<div class="hero">
+ <div class="mascot">⚔️</div>
+ <h1>MULTIPLAYER ARENA</h1>
+ <p class="subtitle">INVITE YOUR FRIENDS • BATTLE TOGETHER!</p>
+</div>
+
+<div class="panel">
+ <div class="icon">🏰</div>
+ <h3>CREATE YOUR ROOM</h3>
+ <p>Become the host and invite your friends to join your quiz adventure!</p>
+ <button onclick="createRoom()">＋ CREATE ROOM</button>
+</div>
+
+<div class="panel">
+ <div class="icon">🔑</div>
+ <h3>JOIN A ROOM</h3>
+ <p>Have a room code? Enter it below to join your friends.</p>
+ <input id="roomCode" maxlength="6" placeholder="ROOM CODE" autocomplete="off">
+ <button onclick="joinRoom()">🚀 JOIN ROOM</button>
+</div>
+
+<div class="panel" id="lobby" hidden>
+ <div class="icon">🎉</div>
+ <h2>YOUR BATTLE LOBBY</h2>
+ <div class="room-code">
+  <small>SHARE THIS ROOM CODE</small>
+  <strong id="code"></strong>
+ </div>
+ <p>👥 Players in your room</p>
+ <div id="players"></div>
+ <p id="waitingText">Waiting for players to join...</p>
+ <button id="startButton" onclick="startBattle()" hidden>⚡ START BATTLE</button>
+</div>
+
+<p id="message"></p>
+<div class="footer">🎮 QUIZ BATTLE • KNOWLEDGE IS POWER!</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();
+let roomCode="";
+
+function createRoom(){
+ socket.emit("create-room",result=>{
+  if(!result||!result.ok){
+   message(result?.message||"Could not create room.");
+   return;
+  }
+  enterLobby(result);
+ });
+}
+
+function joinRoom(){
+ const code=document.getElementById("roomCode").value.trim().toUpperCase();
+ if(!code){message("Enter a room code.");return;}
+
+ socket.emit("join-room",code,result=>{
+  if(!result||!result.ok){
+   message(result?.message||"Could not join room.");
+   return;
+  }
+  enterLobby(result);
+ });
+}
+
+function enterLobby(data){
+ roomCode=data.code;
+ document.getElementById("lobby").hidden=false;
+ document.getElementById("code").textContent=roomCode;
+ updatePlayers(data.players,data.host);
+ message("🎉 Connected to room!");
+}
+
+function updatePlayers(players,host){
+ document.getElementById("players").innerHTML=players.map(p=>
+  '<div class="player"><span>🧑 '+escapeHTML(p.username)+'</span>'+
+  (p.id===host?'<span class="host">👑 HOST</span>':'')+
+  '</div>'
+ ).join("");
+
+ document.getElementById("waitingText").textContent=
+  players.length+" player(s) in this room.";
+
+ document.getElementById("startButton").hidden=socket.id!==host;
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function message(text){
+ document.getElementById("message").textContent=text;
+}
+
+socket.on("room-updated",data=>{
+ if(data.code===roomCode)updatePlayers(data.players,data.host);
+});
+
+function startBattle(){
+ socket.emit("start-battle",result=>{
+  message(result?.ok?"⚡ Battle starting!":result?.message||"Could not start.");
+ });
+}
+</script>
+</body>
+</html>

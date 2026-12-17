@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIZ BATTLE - Battle Arena</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b18;color:white;font-family:Arial,sans-serif;padding:18px}
+.container{max-width:700px;margin:25px auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{color:#42baff;font-weight:900;font-size:21px}
+.timer{background:#10294b;border:1px solid #1684ff;padding:12px 18px;border-radius:12px;font-weight:bold}
+.panel{background:#0d1c34;border:1px solid #20558b;border-radius:18px;padding:24px}
+.info{color:#9fc7ee;font-size:13px;margin-bottom:15px}
+.progress{height:8px;background:#263b57;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress div{height:100%;width:0;background:#24a9ff}
+h1{font-size:23px;line-height:1.5;margin-bottom:25px}
+.option{display:block;width:100%;text-align:left;padding:16px;margin:12px 0;background:#142b49;color:white;border:1px solid #31577e;border-radius:11px;font-size:15px}
+.option:disabled{opacity:1}
+.option.selected{border-color:#38baff;background:#123e68}
+.option.correct{background:#145a43;border-color:#35db9c}
+.option.wrong{background:#642d39;border-color:#ff687c}
+button.next{width:100%;padding:16px;margin-top:20px;background:linear-gradient(90deg,#087bff,#00baff);border:0;border-radius:11px;color:white;font-weight:bold;font-size:16px}
+button:disabled{opacity:.4}
+#feedback{margin-top:20px;line-height:1.6;color:#b9d9f5}
+#result{text-align:center}
+#result h1{color:#43baff;font-size:32px}
+.back{display:block;text-align:center;color:#58baff;margin-top:20px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">⚡ QUIZ BATTLE</div>
+<div class="timer">⏱ <span id="time">20</span>s</div>
+<div id="xpStatus" style="font-weight:bold;color:#8055d9;margin:10px 0;">
+⭐ XP: Loading...
+</div>
+</header>
+
+<div class="panel" id="game">
+<p class="info" id="category">LOADING QUIZ...</p>
+<p class="info" id="questionCount">QUESTION 1</p>
+<div class="progress"><div id="bar"></div></div>
+<h1 id="question">Loading question...</h1>
+<div id="options"></div>
+<p id="feedback"></p>
+<button class="next" id="next" disabled>NEXT QUESTION →</button>
+</div>
+
+<div class="panel" id="result" hidden>
+<h1>BATTLE COMPLETE!</h1>
+<h2 id="finalScore">0 / 0</h2>
+<p id="resultMessage"></p>
+<button class="next" onclick="location.href='/select-quiz.html'">PLAY AGAIN</button>
+<a class="back" href="/dashboard.html">BACK TO DASHBOARD</a>
+</div>
+</div>
+
+<script>
+async function loadXP(){
+    try{
+        const response = await fetch("/api/me");
+        const user = await response.json();
+
+        if(response.ok){
+            $("xpStatus").textContent =
+                "⭐ XP: " + user.xp + " | 🏆 Level: " + user.level;
+        }
+    }catch(error){
+        console.error("Could not load XP:", error);
+    }
+}
+
+const params=new URLSearchParams(location.search);
+const subject=params.get("subject");
+const quarter=params.get("quarter");
+const categoryId=params.get("categoryId");
+const difficulty=params.get("difficulty");
+
+let questions=[];
+let current=0;
+let score=0;
+let time=20;
+let timer=null;
+let answered=false;
+
+const $=id=>document.getElementById(id);
+
+async function loadQuiz(){
+    try {
+        const me = await fetch("/api/me");
+        if (!me.ok) {
+            location.href = "/auth.html";
+            return;
+        }
+
+        const query = new URLSearchParams();
+        if (subject) query.set("subject", subject);
+        if (quarter) query.set("quarter", quarter);
+
+        const response = await fetch("/api/questions?" + query);
+        if (!response.ok) throw new Error("Could not load questions.");
+
+        const data = await response.json();
+        questions = Array.isArray(data.questions) ? data.questions : [];
+
+        // Shuffle questions randomly
+        for (let i = questions.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [questions[i], questions[j]] = [questions[j], questions[i]];
+        }
+
+        // Keep only 10 questions
+        questions = questions.slice(0, 10);
+
+        if (!questions.length) {
+            $("question").textContent = "No questions available for this selection yet.";
+            $("options").innerHTML = "";
+            $("next").textContent = "CHOOSE ANOTHER LESSON";
+            $("next").disabled = false;
+            $("next").onclick = () => location.href = "/select-quiz.html";
+            $("time").textContent = "--";
+            return;
+        }
+
+        $("category").textContent =
+            (subject || "QUIZ").toUpperCase() + " • " +
+            (quarter || "").replace("_", " ").toUpperCase();
+
+        showQuestion();
+
+    } catch (error) {
+        console.error("Quiz loading error:", error);
+        $("question").textContent = error.message;
+    }
+}
+
+function showQuestion(){
+answered=false;
+time=20;
+$("time").textContent=time;
+$("feedback").textContent="";
+$("next").disabled=true;
+$("next").textContent=current===questions.length-1?"FINISH QUIZ":"NEXT QUESTION →";
+
+const q=questions[current];
+$("questionCount").textContent="QUESTION "+(current+1)+" OF "+questions.length;
+$("bar").style.width=(current/questions.length*100)+"%";
+$("question").textContent=q.question;
+$("options").innerHTML="";
+
+q.options.forEach((option,index)=>{
+const button=document.createElement("button");
+button.className="option";
+button.textContent=String.fromCharCode(65+index)+". "+option;
+button.onclick=()=>submitAnswer(index);
+$("options").appendChild(button);
+});
+
+clearInterval(timer);
+timer=setInterval(()=>{
+time--;
+$("time").textContent=time;
+if(time<=0)submitAnswer(-1);
+},1000);
+}
+
+async function submitAnswer(choice){
+if(answered)return;
+answered=true;
+clearInterval(timer);
+
+const q=questions[current];
+const buttons=[...document.querySelectorAll(".option")];
+buttons.forEach(button=>button.disabled=true);
+
+try{
+const response=await fetch("/api/quiz/check",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({questionId:q.id,choice:choice<0?-1:choice})
+});
+
+const result=await response.json();
+
+if(!response.ok)throw new Error(result.message||"Answer check failed.");
+
+if(result.correct){
+score++;
+$("feedback").textContent="✓ CORRECT! "+result.explanation;
+}else{
+$("feedback").textContent="✗ INCORRECT. Correct answer: "+result.correctAnswer+". "+result.explanation;
+}
+
+if(choice>=0){
+buttons[choice].classList.add(result.correct?"correct":"wrong");
+}
+
+if(!result.correct){
+const correctIndex=q.options.indexOf(result.correctAnswer);
+if(correctIndex>=0)buttons[correctIndex].classList.add("correct");
+}
+}catch(error){
+$("feedback").textContent=error.message;
+}
+
+$("next").disabled=false;
+}
+
+$("next").onclick=()=>{
+if(current<questions.length-1){
+current++;
+showQuestion();
+}else{
+finishQuiz();
+}
+};
+
+function finishQuiz(){
+clearInterval(timer);
+$("game").hidden=true;
+$("result").hidden=false;
+$("finalScore").textContent=score+" / "+questions.length;
+$("resultMessage").textContent="You answered "+score+" questions correctly. Keep practicing!";
+}
+loadXP();
+loadQuiz();
+</script>
+</body>
+</html>
+

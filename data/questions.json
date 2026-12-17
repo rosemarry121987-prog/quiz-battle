@@ -1,0 +1,4458 @@
+{
+  "questions": [
+    {
+      "id": "math001",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_mean",
+      "difficulty": "easy",
+      "question": "Find the mean of 4, 6, 8, and 10.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "Add the numbers and divide by 4: 28 ÷ 4 = 7."
+    },
+    {
+      "id": "math002",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_exponents",
+      "difficulty": "easy",
+      "question": "What is 2³?",
+      "options": [
+        "6",
+        "8",
+        "9",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "2³ means 2 × 2 × 2 = 8."
+    },
+    {
+      "id": "math003",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pythagorean",
+      "difficulty": "medium",
+      "question": "A right triangle has legs of 3 cm and 4 cm. What is its hypotenuse?",
+      "options": [
+        "5 cm",
+        "6 cm",
+        "7 cm",
+        "8 cm"
+      ],
+      "answer": 0,
+      "explanation": "Using the Pythagorean theorem: 3² + 4² = 25, so the hypotenuse is 5 cm."
+    },
+    {
+      "id": "math004",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_linear_one",
+      "difficulty": "medium",
+      "question": "Solve: 3x + 5 = 20.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Subtract 5 from both sides, then divide by 3. x = 5."
+    },
+    {
+      "id": "math005",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_theoretical_probability",
+      "difficulty": "hard",
+      "question": "A fair die is rolled once. What is the probability of getting an even number?",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answer": 2,
+      "explanation": "There are 3 even outcomes out of 6 possible outcomes. The probability is 3/6 = 1/2."
+    },
+    {
+      "id": "eng001",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_conflict",
+      "difficulty": "easy",
+      "question": "What type of conflict happens when a character struggles against another character?",
+      "options": [
+        "Person vs. Nature",
+        "Person vs. Person",
+        "Person vs. Society",
+        "Person vs. Self"
+      ],
+      "answer": 1,
+      "explanation": "Person vs. Person is a conflict between two or more characters."
+    },
+    {
+      "id": "eng002",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_plot",
+      "difficulty": "easy",
+      "question": "What is the part of a story where the main problem is introduced?",
+      "options": [
+        "Resolution",
+        "Exposition",
+        "Falling action",
+        "Conclusion"
+      ],
+      "answer": 1,
+      "explanation": "The exposition introduces the characters, setting, and beginning situation."
+    },
+    {
+      "id": "eng003",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_ethos_logos_pathos",
+      "difficulty": "medium",
+      "question": "Which persuasive appeal uses facts, evidence, and logical reasoning?",
+      "options": [
+        "Ethos",
+        "Pathos",
+        "Logos",
+        "Mood"
+      ],
+      "answer": 2,
+      "explanation": "Logos persuades an audience through logic and evidence."
+    },
+    {
+      "id": "eng004",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_credibility",
+      "difficulty": "medium",
+      "question": "Which is the strongest sign that an online article is credible?",
+      "options": [
+        "It has many colorful pictures",
+        "It includes verifiable sources and evidence",
+        "It uses all capital letters",
+        "It has a very long title"
+      ],
+      "answer": 1,
+      "explanation": "Verifiable sources and supporting evidence help establish credibility."
+    },
+    {
+      "id": "eng005",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_formal_informal",
+      "difficulty": "hard",
+      "question": "Which sentence is most appropriate for a formal letter of inquiry?",
+      "options": [
+        "Hey, tell me about your program.",
+        "I wanna know what you offer.",
+        "I would appreciate information about your available programs.",
+        "Send me the details ASAP."
+      ],
+      "answer": 2,
+      "explanation": "Formal correspondence uses polite, clear, and professional language."
+    },
+    {
+      "id": "mq1_001",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_mean",
+      "difficulty": "easy",
+      "question": "Find the mean of 5, 7, and 9.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "The sum is 21. Divide by 3 to get 7."
+    },
+    {
+      "id": "mq1_002",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_mean",
+      "difficulty": "medium",
+      "question": "The mean of 4, 6, 8, and x is 7. Find x.",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "The total must be 28. Since 4 + 6 + 8 = 18, x = 10."
+    },
+    {
+      "id": "mq1_003",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_mean",
+      "difficulty": "hard",
+      "question": "Five scores have a mean of 12. Four scores are 8, 10, 14, and 16. What is the fifth score?",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "The total is 5 × 12 = 60. The known scores total 48, so the fifth score is 12."
+    },
+    {
+      "id": "mq1_004",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_algebra",
+      "difficulty": "easy",
+      "question": "Which is an algebraic expression?",
+      "options": [
+        "7 + 3 = 10",
+        "4x + 5",
+        "12 < 15",
+        "8 ÷ 2 = 4"
+      ],
+      "answer": 1,
+      "explanation": "An algebraic expression contains numbers, operations, and variables."
+    },
+    {
+      "id": "mq1_005",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_algebra",
+      "difficulty": "medium",
+      "question": "Simplify: 3x + 5x - 2.",
+      "options": [
+        "8x - 2",
+        "8x + 2",
+        "15x - 2",
+        "2x + 8"
+      ],
+      "answer": 0,
+      "explanation": "Combine like terms: 3x + 5x = 8x."
+    },
+    {
+      "id": "mq1_006",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_algebra",
+      "difficulty": "hard",
+      "question": "Evaluate 2a² - 3b when a = 3 and b = 4.",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "2(3²) - 3(4) = 18 - 12 = 6. Correction: the correct option is 6."
+    },
+    {
+      "id": "mq1_007",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_monomials",
+      "difficulty": "easy",
+      "question": "How many terms are in 4x + 3y - 7?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "The terms are 4x, 3y, and -7."
+    },
+    {
+      "id": "mq1_008",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_monomials",
+      "difficulty": "medium",
+      "question": "Multiply: 3x × 4x².",
+      "options": [
+        "7x²",
+        "12x²",
+        "7x³",
+        "12x³"
+      ],
+      "answer": 3,
+      "explanation": "Multiply coefficients and add exponents: 3 × 4 = 12 and x × x² = x³."
+    },
+    {
+      "id": "mq1_009",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_monomials",
+      "difficulty": "hard",
+      "question": "Simplify: (2x²)(3x³) - 4x⁵.",
+      "options": [
+        "2x⁵",
+        "6x⁵",
+        "10x⁵",
+        "2x⁶"
+      ],
+      "answer": 0,
+      "explanation": "The product is 6x⁵. Subtract 4x⁵ to get 2x⁵."
+    },
+    {
+      "id": "mq1_010",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_exponents",
+      "difficulty": "easy",
+      "question": "What is 3²?",
+      "options": [
+        "6",
+        "9",
+        "12",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "3² means 3 multiplied by itself: 3 × 3 = 9."
+    },
+    {
+      "id": "mq1_011",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_exponents",
+      "difficulty": "medium",
+      "question": "Simplify x³ × x⁴.",
+      "options": [
+        "x",
+        "x⁷",
+        "x¹²",
+        "2x⁷"
+      ],
+      "answer": 1,
+      "explanation": "When multiplying powers with the same base, add the exponents."
+    },
+    {
+      "id": "mq1_012",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_exponents",
+      "difficulty": "hard",
+      "question": "Simplify (a⁶ ÷ a²) × a³, where a is nonzero.",
+      "options": [
+        "a⁵",
+        "a⁷",
+        "a⁹",
+        "a¹¹"
+      ],
+      "answer": 1,
+      "explanation": "Subtract exponents when dividing: a⁴. Then add 3 when multiplying: a⁷."
+    },
+    {
+      "id": "mq1_013",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_products",
+      "difficulty": "easy",
+      "question": "Expand (x + 2)(x + 3).",
+      "options": [
+        "x² + 5x + 6",
+        "x² + 6",
+        "x² + 5",
+        "x² + x + 6"
+      ],
+      "answer": 0,
+      "explanation": "Multiply each term: x² + 3x + 2x + 6 = x² + 5x + 6."
+    },
+    {
+      "id": "mq1_014",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_products",
+      "difficulty": "medium",
+      "question": "Expand (x + 4)².",
+      "options": [
+        "x² + 16",
+        "x² + 4x + 16",
+        "x² + 8x + 16",
+        "x² + 8x + 8"
+      ],
+      "answer": 2,
+      "explanation": "Square the first term, double the product, and square the last term."
+    },
+    {
+      "id": "mq1_015",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_products",
+      "difficulty": "hard",
+      "question": "Expand (2x - 3)(2x + 3).",
+      "options": [
+        "4x² + 9",
+        "4x² - 9",
+        "4x² - 12x + 9",
+        "4x² + 12x + 9"
+      ],
+      "answer": 1,
+      "explanation": "This is a difference of squares: (2x)² - 3² = 4x² - 9."
+    },
+    {
+      "id": "mq1_016",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_factoring",
+      "difficulty": "easy",
+      "question": "Factor x² + 5x + 6.",
+      "options": [
+        "(x + 1)(x + 6)",
+        "(x + 2)(x + 3)",
+        "(x - 2)(x - 3)",
+        "(x + 5)(x + 1)"
+      ],
+      "answer": 1,
+      "explanation": "Two numbers with product 6 and sum 5 are 2 and 3."
+    },
+    {
+      "id": "mq1_017",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_factoring",
+      "difficulty": "medium",
+      "question": "Factor 6x + 12 completely.",
+      "options": [
+        "6(x + 2)",
+        "3(2x + 12)",
+        "2(6x + 1)",
+        "6(x + 12)"
+      ],
+      "answer": 0,
+      "explanation": "The greatest common factor is 6. Factor it out."
+    },
+    {
+      "id": "mq1_018",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_factoring",
+      "difficulty": "hard",
+      "question": "Factor x² - 9x + 20.",
+      "options": [
+        "(x - 2)(x - 10)",
+        "(x + 4)(x + 5)",
+        "(x - 4)(x - 5)",
+        "(x + 4)(x - 5)"
+      ],
+      "answer": 2,
+      "explanation": "The numbers -4 and -5 multiply to 20 and add to -9."
+    },
+    {
+      "id": "mq1_019",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_rational",
+      "difficulty": "easy",
+      "question": "Simplify 6x/3, where x is a variable.",
+      "options": [
+        "2",
+        "3x",
+        "2x",
+        "6x"
+      ],
+      "answer": 2,
+      "explanation": "Divide the coefficients: 6x ÷ 3 = 2x."
+    },
+    {
+      "id": "mq1_020",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_rational",
+      "difficulty": "medium",
+      "question": "Simplify (x² - 9)/(x - 3), where x is not 3.",
+      "options": [
+        "x - 3",
+        "x + 3",
+        "x² + 3",
+        "x + 9"
+      ],
+      "answer": 1,
+      "explanation": "Factor the numerator as (x - 3)(x + 3), then cancel x - 3."
+    },
+    {
+      "id": "mq1_021",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_rational",
+      "difficulty": "hard",
+      "question": "Solve 2/x = 1/3, where x is nonzero.",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Cross multiply: 2 × 3 = x, so x = 6."
+    },
+    {
+      "id": "mq1_022",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_sequences",
+      "difficulty": "easy",
+      "question": "What is the next term: 2, 4, 6, 8, ...?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "The sequence increases by 2 each time."
+    },
+    {
+      "id": "mq1_023",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_sequences",
+      "difficulty": "medium",
+      "question": "What is the 6th term of 3, 6, 9, 12, ...?",
+      "options": [
+        "15",
+        "16",
+        "18",
+        "21"
+      ],
+      "answer": 2,
+      "explanation": "The sequence adds 3 each time. The sixth term is 18."
+    },
+    {
+      "id": "mq1_024",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q1",
+      "categoryId": "math_sequences",
+      "difficulty": "hard",
+      "question": "A sequence has first term 5 and common difference 4. What is its 10th term?",
+      "options": [
+        "37",
+        "39",
+        "41",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "The 10th term is 5 + 9 × 4 = 41."
+    },
+    {
+      "id": "mq2_001",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_coordinates",
+      "difficulty": "easy",
+      "question": "In which quadrant is the point (3, 4)?",
+      "options": [
+        "Quadrant I",
+        "Quadrant II",
+        "Quadrant III",
+        "Quadrant IV"
+      ],
+      "answer": 0,
+      "explanation": "Both coordinates are positive, so the point is in Quadrant I."
+    },
+    {
+      "id": "mq2_002",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_coordinates",
+      "difficulty": "medium",
+      "question": "Which point lies on the x-axis?",
+      "options": [
+        "(0, 5)",
+        "(4, 0)",
+        "(2, 3)",
+        "(-1, 2)"
+      ],
+      "answer": 1,
+      "explanation": "Every point on the x-axis has a y-coordinate of zero."
+    },
+    {
+      "id": "mq2_003",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_coordinates",
+      "difficulty": "hard",
+      "question": "Point A is (-3, 2). It is reflected across the y-axis. What is its image?",
+      "options": [
+        "(-3, -2)",
+        "(3, 2)",
+        "(3, -2)",
+        "(-2, 3)"
+      ],
+      "answer": 1,
+      "explanation": "Reflection across the y-axis changes the sign of x only."
+    },
+    {
+      "id": "mq2_004",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_distance",
+      "difficulty": "easy",
+      "question": "What is the distance between 2 and 7 on a number line?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "The distance is the absolute difference: |7 - 2| = 5."
+    },
+    {
+      "id": "mq2_005",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_distance",
+      "difficulty": "medium",
+      "question": "Find the distance between (1, 2) and (1, 8).",
+      "options": [
+        "4 units",
+        "5 units",
+        "6 units",
+        "7 units"
+      ],
+      "answer": 2,
+      "explanation": "The x-coordinates are equal, so the vertical distance is |8 - 2| = 6."
+    },
+    {
+      "id": "mq2_006",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_distance",
+      "difficulty": "hard",
+      "question": "Find the distance between (0, 0) and (6, 8).",
+      "options": [
+        "8 units",
+        "10 units",
+        "12 units",
+        "14 units"
+      ],
+      "answer": 1,
+      "explanation": "Using the distance formula: √(6² + 8²) = √100 = 10."
+    },
+    {
+      "id": "mq2_007",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pyramids",
+      "difficulty": "easy",
+      "question": "What is the shape of the base of a square pyramid?",
+      "options": [
+        "Circle",
+        "Square",
+        "Triangle",
+        "Rectangle"
+      ],
+      "answer": 1,
+      "explanation": "A square pyramid has a square base and triangular side faces."
+    },
+    {
+      "id": "mq2_008",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pyramids",
+      "difficulty": "medium",
+      "question": "A square pyramid has a base side of 4 cm and a vertical height of 6 cm. What is its volume?",
+      "options": [
+        "16 cm³",
+        "24 cm³",
+        "32 cm³",
+        "48 cm³"
+      ],
+      "answer": 2,
+      "explanation": "V = 1/3 × base area × height = 1/3 × 16 × 6 = 32 cm³."
+    },
+    {
+      "id": "mq2_009",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pyramids",
+      "difficulty": "hard",
+      "question": "A pyramid has a base area of 45 cm² and a volume of 120 cm³. What is its vertical height?",
+      "options": [
+        "6 cm",
+        "8 cm",
+        "9 cm",
+        "12 cm"
+      ],
+      "answer": 1,
+      "explanation": "h = 3V ÷ B = 3 × 120 ÷ 45 = 8 cm."
+    },
+    {
+      "id": "mq2_010",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_cones_spheres",
+      "difficulty": "easy",
+      "question": "Which solid has one circular base and a curved surface that ends at a point?",
+      "options": [
+        "Sphere",
+        "Cone",
+        "Cylinder",
+        "Cube"
+      ],
+      "answer": 1,
+      "explanation": "A cone has one circular base and one vertex."
+    },
+    {
+      "id": "mq2_011",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_cones_spheres",
+      "difficulty": "medium",
+      "question": "What is the volume of a sphere with radius 3 cm? Use π = 3.14.",
+      "options": [
+        "28.26 cm³",
+        "56.52 cm³",
+        "113.04 cm³",
+        "339.12 cm³"
+      ],
+      "answer": 2,
+      "explanation": "V = 4/3πr³ = 4/3 × 3.14 × 27 = 113.04 cm³."
+    },
+    {
+      "id": "mq2_012",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_cones_spheres",
+      "difficulty": "hard",
+      "question": "A cone has radius 3 cm and height 8 cm. What is its volume? Use π = 3.14.",
+      "options": [
+        "25.12 cm³",
+        "56.52 cm³",
+        "75.36 cm³",
+        "226.08 cm³"
+      ],
+      "answer": 2,
+      "explanation": "V = 1/3πr²h = 1/3 × 3.14 × 9 × 8 = 75.36 cm³."
+    },
+    {
+      "id": "mq2_013",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pythagorean",
+      "difficulty": "easy",
+      "question": "Which equation represents the Pythagorean theorem for a right triangle?",
+      "options": [
+        "a + b = c",
+        "a² + b² = c²",
+        "a × b = c",
+        "a² - b² = c²"
+      ],
+      "answer": 1,
+      "explanation": "The squares of the two legs add up to the square of the hypotenuse."
+    },
+    {
+      "id": "mq2_014",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pythagorean",
+      "difficulty": "medium",
+      "question": "A right triangle has legs of 5 cm and 12 cm. Find its hypotenuse.",
+      "options": [
+        "11 cm",
+        "12 cm",
+        "13 cm",
+        "17 cm"
+      ],
+      "answer": 2,
+      "explanation": "c = √(5² + 12²) = √169 = 13 cm."
+    },
+    {
+      "id": "mq2_015",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_pythagorean",
+      "difficulty": "hard",
+      "question": "A 10 m ladder reaches 8 m up a wall. How far is its base from the wall?",
+      "options": [
+        "4 m",
+        "5 m",
+        "6 m",
+        "8 m"
+      ],
+      "answer": 2,
+      "explanation": "The horizontal distance is √(10² - 8²) = √36 = 6 m."
+    },
+    {
+      "id": "mq2_016",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_triangle_inequality",
+      "difficulty": "easy",
+      "question": "Which set of lengths can form a triangle?",
+      "options": [
+        "1, 2, 4",
+        "2, 3, 6",
+        "3, 4, 5",
+        "1, 3, 5"
+      ],
+      "answer": 2,
+      "explanation": "The sum of any two sides must be greater than the third side."
+    },
+    {
+      "id": "mq2_017",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_triangle_inequality",
+      "difficulty": "medium",
+      "question": "Two sides of a triangle are 5 cm and 7 cm. Which could be the third side?",
+      "options": [
+        "2 cm",
+        "3 cm",
+        "12 cm",
+        "13 cm"
+      ],
+      "answer": 1,
+      "explanation": "The third side must be greater than 2 cm and less than 12 cm."
+    },
+    {
+      "id": "mq2_018",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_triangle_inequality",
+      "difficulty": "hard",
+      "question": "Two sides of a triangle are 8 cm and 11 cm. If the third side is an integer, what is its greatest possible length?",
+      "options": [
+        "18 cm",
+        "19 cm",
+        "20 cm",
+        "21 cm"
+      ],
+      "answer": 0,
+      "explanation": "The third side must be less than 8 + 11 = 19, so the greatest integer is 18."
+    },
+    {
+      "id": "mq2_019",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_finance",
+      "difficulty": "easy",
+      "question": "What is 10% of ₱500?",
+      "options": [
+        "₱5",
+        "₱25",
+        "₱50",
+        "₱100"
+      ],
+      "answer": 2,
+      "explanation": "0.10 × 500 = ₱50."
+    },
+    {
+      "id": "mq2_020",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_finance",
+      "difficulty": "medium",
+      "question": "A bag costs ₱800 and is discounted by 15%. What is the discount amount?",
+      "options": [
+        "₱80",
+        "₱100",
+        "₱120",
+        "₱150"
+      ],
+      "answer": 2,
+      "explanation": "0.15 × 800 = ₱120."
+    },
+    {
+      "id": "mq2_021",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_finance",
+      "difficulty": "hard",
+      "question": "An item costs ₱1,200 before a 10% discount. What is its price after the discount?",
+      "options": [
+        "₱1,020",
+        "₱1,080",
+        "₱1,100",
+        "₱1,120"
+      ],
+      "answer": 1,
+      "explanation": "The discount is ₱120, so ₱1,200 - ₱120 = ₱1,080."
+    },
+    {
+      "id": "mq2_022",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_best_buys",
+      "difficulty": "easy",
+      "question": "Which is the better buy per piece? Pack A: 4 pencils for ₱20. Pack B: 5 pencils for ₱30.",
+      "options": [
+        "Pack A",
+        "Pack B",
+        "Both cost the same per pencil",
+        "Cannot be determined"
+      ],
+      "answer": 0,
+      "explanation": "Pack A costs ₱5 per pencil; Pack B costs ₱6 per pencil."
+    },
+    {
+      "id": "mq2_023",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_best_buys",
+      "difficulty": "medium",
+      "question": "A 500 g pack costs ₱60. A 1 kg pack costs ₱110. Which has the lower cost per kilogram?",
+      "options": [
+        "500 g pack",
+        "1 kg pack",
+        "Both are equal",
+        "Cannot be determined"
+      ],
+      "answer": 1,
+      "explanation": "The 500 g pack costs ₱120 per kg, while the 1 kg pack costs ₱110 per kg."
+    },
+    {
+      "id": "mq2_024",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q2",
+      "categoryId": "math_best_buys",
+      "difficulty": "hard",
+      "question": "Store A sells 3 notebooks for ₱75. Store B sells 5 notebooks for ₱120. Which store has the lower price per notebook?",
+      "options": [
+        "Store A",
+        "Store B",
+        "Both are equal",
+        "Cannot be determined"
+      ],
+      "answer": 1,
+      "explanation": "Store A costs ₱25 each; Store B costs ₱24 each."
+    },
+    {
+      "id": "mq3_001",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_linear_one",
+      "difficulty": "easy",
+      "question": "Solve: x + 5 = 12.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Subtract 5 from both sides. x = 7."
+    },
+    {
+      "id": "mq3_002",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_linear_one",
+      "difficulty": "medium",
+      "question": "Solve: 3x - 7 = 14.",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Add 7, then divide by 3. x = 7."
+    },
+    {
+      "id": "mq3_003",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_linear_one",
+      "difficulty": "hard",
+      "question": "Solve: 4(2x - 3) = 3x + 18.",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "8x - 12 = 3x + 18, so 5x = 30 and x = 6."
+    },
+    {
+      "id": "mq3_004",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_equation_problems",
+      "difficulty": "easy",
+      "question": "A number plus 8 equals 15. What is the number?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "explanation": "Let x be the number. x + 8 = 15, so x = 7."
+    },
+    {
+      "id": "mq3_005",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_equation_problems",
+      "difficulty": "medium",
+      "question": "Three times a number is 27. What is the number?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 3,
+      "explanation": "3x = 27, so x = 9."
+    },
+    {
+      "id": "mq3_006",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_equation_problems",
+      "difficulty": "hard",
+      "question": "The sum of two consecutive integers is 41. What is the larger integer?",
+      "options": [
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "answer": 2,
+      "explanation": "Let the integers be x and x + 1. Their sum is 41, giving x = 20. The larger is 21."
+    },
+    {
+      "id": "mq3_007",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_inequalities_one",
+      "difficulty": "easy",
+      "question": "Solve: x + 3 > 7.",
+      "options": [
+        "x > 4",
+        "x < 4",
+        "x > 10",
+        "x < 10"
+      ],
+      "answer": 0,
+      "explanation": "Subtract 3 from both sides: x > 4."
+    },
+    {
+      "id": "mq3_008",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_inequalities_one",
+      "difficulty": "medium",
+      "question": "Solve: 2x ≤ 14.",
+      "options": [
+        "x ≤ 5",
+        "x ≤ 6",
+        "x ≤ 7",
+        "x ≥ 7"
+      ],
+      "answer": 2,
+      "explanation": "Divide both sides by positive 2: x ≤ 7."
+    },
+    {
+      "id": "mq3_009",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_inequalities_one",
+      "difficulty": "hard",
+      "question": "Solve: -3x + 6 ≥ 15.",
+      "options": [
+        "x ≥ -3",
+        "x ≤ -3",
+        "x ≥ 3",
+        "x ≤ 3"
+      ],
+      "answer": 1,
+      "explanation": "Subtract 6 to get -3x ≥ 9. Divide by -3 and reverse the inequality: x ≤ -3."
+    },
+    {
+      "id": "mq3_010",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_number_line",
+      "difficulty": "easy",
+      "question": "Which number is greater: -2 or 3?",
+      "options": [
+        "-2",
+        "3",
+        "They are equal",
+        "Cannot be determined"
+      ],
+      "answer": 1,
+      "explanation": "Positive numbers are greater than negative numbers."
+    },
+    {
+      "id": "mq3_011",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_number_line",
+      "difficulty": "medium",
+      "question": "Which inequality represents all numbers between -2 and 5, not including the endpoints?",
+      "options": [
+        "-2 ≤ x ≤ 5",
+        "-2 < x < 5",
+        "x < -2",
+        "x > 5"
+      ],
+      "answer": 1,
+      "explanation": "Strict inequality signs exclude both endpoints."
+    },
+    {
+      "id": "mq3_012",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_number_line",
+      "difficulty": "hard",
+      "question": "Which interval describes x ≥ -4 and x < 2?",
+      "options": [
+        "[-4, 2)",
+        "(-4, 2]",
+        "(-4, 2)",
+        "[-4, 2]"
+      ],
+      "answer": 0,
+      "explanation": "The bracket includes -4; the parenthesis excludes 2."
+    },
+    {
+      "id": "mq3_013",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_two_variables",
+      "difficulty": "easy",
+      "question": "Which is an equation in two variables?",
+      "options": [
+        "x + 4 = 9",
+        "y = 2x + 3",
+        "x² = 16",
+        "7 + 2 = 9"
+      ],
+      "answer": 1,
+      "explanation": "The equation y = 2x + 3 contains two variables, x and y."
+    },
+    {
+      "id": "mq3_014",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_two_variables",
+      "difficulty": "medium",
+      "question": "Which ordered pair satisfies x + y = 8?",
+      "options": [
+        "(2, 5)",
+        "(3, 5)",
+        "(4, 5)",
+        "(6, 3)"
+      ],
+      "answer": 1,
+      "explanation": "3 + 5 = 8."
+    },
+    {
+      "id": "mq3_015",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_two_variables",
+      "difficulty": "hard",
+      "question": "If 2x + 3y = 18 and x = 3, what is y?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "6 + 3y = 18, so 3y = 12 and y = 4."
+    },
+    {
+      "id": "mq3_016",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_slope",
+      "difficulty": "easy",
+      "question": "What is the slope of a horizontal line?",
+      "options": [
+        "0",
+        "1",
+        "Undefined",
+        "-1"
+      ],
+      "answer": 0,
+      "explanation": "A horizontal line has no vertical change, so its slope is zero."
+    },
+    {
+      "id": "mq3_017",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_slope",
+      "difficulty": "medium",
+      "question": "Find the slope between (1, 2) and (3, 6).",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Slope = (6 - 2) / (3 - 1) = 4 / 2 = 2."
+    },
+    {
+      "id": "mq3_018",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_slope",
+      "difficulty": "hard",
+      "question": "A line passes through (2, 5) and (6, 13). What is its slope?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "Slope = (13 - 5) / (6 - 2) = 8 / 4 = 2."
+    },
+    {
+      "id": "mq3_019",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_line_equations",
+      "difficulty": "easy",
+      "question": "In y = 2x + 3, what is the y-intercept?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "The constant term 3 is the y-intercept."
+    },
+    {
+      "id": "mq3_020",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_line_equations",
+      "difficulty": "medium",
+      "question": "Which equation has slope 4 and y-intercept -2?",
+      "options": [
+        "y = 4x - 2",
+        "y = -2x + 4",
+        "y = 2x + 4",
+        "y = 4x + 2"
+      ],
+      "answer": 0,
+      "explanation": "Slope-intercept form is y = mx + b."
+    },
+    {
+      "id": "mq3_021",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_line_equations",
+      "difficulty": "hard",
+      "question": "A line has slope 3 and passes through (2, 7). Which is its equation?",
+      "options": [
+        "y = 3x + 1",
+        "y = 3x - 1",
+        "y = 2x + 3",
+        "y = x + 5"
+      ],
+      "answer": 0,
+      "explanation": "Substitute the point: 7 = 3(2) + b, so b = 1."
+    },
+    {
+      "id": "mq3_022",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_graph_lines",
+      "difficulty": "easy",
+      "question": "Which point is the y-intercept of y = x + 4?",
+      "options": [
+        "(4, 0)",
+        "(0, 4)",
+        "(1, 4)",
+        "(0, 1)"
+      ],
+      "answer": 1,
+      "explanation": "Set x = 0. Then y = 4."
+    },
+    {
+      "id": "mq3_023",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_graph_lines",
+      "difficulty": "medium",
+      "question": "Which point lies on the line y = 2x + 1?",
+      "options": [
+        "(1, 2)",
+        "(2, 5)",
+        "(3, 5)",
+        "(4, 7)"
+      ],
+      "answer": 1,
+      "explanation": "When x = 2, y = 2(2) + 1 = 5."
+    },
+    {
+      "id": "mq3_024",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_graph_lines",
+      "difficulty": "hard",
+      "question": "A line crosses the y-axis at 2 and the x-axis at 4. What is its slope?",
+      "options": [
+        "-2",
+        "-1/2",
+        "1/2",
+        "2"
+      ],
+      "answer": 1,
+      "explanation": "Use points (0, 2) and (4, 0): slope = (0 - 2) / (4 - 0) = -1/2."
+    },
+    {
+      "id": "mq3_025",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_systems",
+      "difficulty": "easy",
+      "question": "What is a solution of a system of two linear equations?",
+      "options": [
+        "A value that satisfies only the first equation",
+        "A value that satisfies both equations",
+        "Any positive number",
+        "The slope of either line"
+      ],
+      "answer": 1,
+      "explanation": "A solution must make both equations true."
+    },
+    {
+      "id": "mq3_026",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_systems",
+      "difficulty": "medium",
+      "question": "Solve the system: x + y = 7 and x - y = 1.",
+      "options": [
+        "(3, 4)",
+        "(4, 3)",
+        "(5, 2)",
+        "(2, 5)"
+      ],
+      "answer": 1,
+      "explanation": "Add the equations to get 2x = 8, so x = 4 and y = 3."
+    },
+    {
+      "id": "mq3_027",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_systems",
+      "difficulty": "hard",
+      "question": "Solve: 2x + y = 11 and x - y = 1.",
+      "options": [
+        "(3, 5)",
+        "(4, 3)",
+        "(5, 1)",
+        "(2, 7)"
+      ],
+      "answer": 1,
+      "explanation": "From x - y = 1, y = x - 1. Substitute: 3x - 1 = 11, so x = 4 and y = 3."
+    },
+    {
+      "id": "mq3_028",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_graph",
+      "difficulty": "easy",
+      "question": "What does the intersection of two lines represent in a system of equations?",
+      "options": [
+        "A solution common to both equations",
+        "The y-intercept only",
+        "The slope only",
+        "An equation with no variables"
+      ],
+      "answer": 0,
+      "explanation": "The intersection point satisfies both line equations."
+    },
+    {
+      "id": "mq3_029",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_graph",
+      "difficulty": "medium",
+      "question": "Two lines intersect at (2, 3). How many solutions does their system have?",
+      "options": [
+        "None",
+        "Exactly one",
+        "Exactly two",
+        "Infinitely many"
+      ],
+      "answer": 1,
+      "explanation": "Two distinct intersecting lines have exactly one common point."
+    },
+    {
+      "id": "mq3_030",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_graph",
+      "difficulty": "hard",
+      "question": "Two distinct parallel lines are graphed. How many solutions does their system have?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Infinitely many"
+      ],
+      "answer": 0,
+      "explanation": "Distinct parallel lines never intersect, so there is no common solution."
+    },
+    {
+      "id": "mq3_031",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_algebra",
+      "difficulty": "easy",
+      "question": "Which method eliminates one variable by adding or subtracting equations?",
+      "options": [
+        "Graphing",
+        "Substitution",
+        "Elimination",
+        "Factoring"
+      ],
+      "answer": 2,
+      "explanation": "The elimination method combines equations to remove a variable."
+    },
+    {
+      "id": "mq3_032",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_algebra",
+      "difficulty": "medium",
+      "question": "Solve: x + y = 10 and x = 6.",
+      "options": [
+        "(4, 6)",
+        "(6, 4)",
+        "(5, 5)",
+        "(6, 6)"
+      ],
+      "answer": 1,
+      "explanation": "Substitute x = 6 into the first equation: y = 4."
+    },
+    {
+      "id": "mq3_033",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_algebra",
+      "difficulty": "hard",
+      "question": "Solve: 2x + 3y = 12 and 2x - y = 4.",
+      "options": [
+        "(3, 2)",
+        "(4, 1)",
+        "(2, 3)",
+        "(1, 4)"
+      ],
+      "answer": 0,
+      "explanation": "Subtract the second equation from the first: 4y = 8, so y = 2 and x = 3."
+    },
+    {
+      "id": "mq3_034",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_types",
+      "difficulty": "easy",
+      "question": "A system with exactly one solution is called what?",
+      "options": [
+        "Inconsistent",
+        "Dependent",
+        "Independent",
+        "Impossible"
+      ],
+      "answer": 2,
+      "explanation": "An independent system has exactly one solution."
+    },
+    {
+      "id": "mq3_035",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_types",
+      "difficulty": "medium",
+      "question": "What type of system has no solution?",
+      "options": [
+        "Consistent",
+        "Inconsistent",
+        "Dependent",
+        "Equivalent"
+      ],
+      "answer": 1,
+      "explanation": "An inconsistent system has no common solution."
+    },
+    {
+      "id": "mq3_036",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_system_types",
+      "difficulty": "hard",
+      "question": "Two equations represent the same line. What type of system is this?",
+      "options": [
+        "Independent",
+        "Inconsistent",
+        "Dependent",
+        "Parallel"
+      ],
+      "answer": 2,
+      "explanation": "The equations have infinitely many common solutions, so the system is dependent."
+    },
+    {
+      "id": "mq3_037",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_inequalities_two",
+      "difficulty": "easy",
+      "question": "Which symbol means 'less than or equal to'?",
+      "options": [
+        "<",
+        ">",
+        "≤",
+        "≥"
+      ],
+      "answer": 2,
+      "explanation": "The symbol ≤ means less than or equal to."
+    },
+    {
+      "id": "mq3_038",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_inequalities_two",
+      "difficulty": "medium",
+      "question": "Solve: 2x + 3 < 11.",
+      "options": [
+        "x < 3",
+        "x < 4",
+        "x > 4",
+        "x > 7"
+      ],
+      "answer": 1,
+      "explanation": "Subtract 3, then divide by 2: x < 4."
+    },
+    {
+      "id": "mq3_039",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q3",
+      "categoryId": "math_inequalities_two",
+      "difficulty": "hard",
+      "question": "Solve: 5 - 2x ≤ 13.",
+      "options": [
+        "x ≤ -4",
+        "x ≥ -4",
+        "x ≤ 4",
+        "x ≥ 4"
+      ],
+      "answer": 1,
+      "explanation": "Subtract 5: -2x ≤ 8. Divide by -2 and reverse the sign: x ≥ -4."
+    },
+    {
+      "id": "mq4_001",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_range",
+      "difficulty": "easy",
+      "question": "Find the range of 3, 5, 7, 9, and 11.",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Range = highest value - lowest value = 11 - 3 = 8."
+    },
+    {
+      "id": "mq4_002",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_range",
+      "difficulty": "medium",
+      "question": "The data set is 12, 18, 15, 21, 14, and 25. What is its range?",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ],
+      "answer": 2,
+      "explanation": "The highest value is 25 and the lowest is 12. Range = 13."
+    },
+    {
+      "id": "mq4_003",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_range",
+      "difficulty": "hard",
+      "question": "A data set has a range of 18. Its lowest value is 7. What is its highest value?",
+      "options": [
+        "11",
+        "18",
+        "25",
+        "26"
+      ],
+      "answer": 2,
+      "explanation": "Highest value = lowest value + range = 7 + 18 = 25."
+    },
+    {
+      "id": "mq4_004",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_mean_deviation",
+      "difficulty": "easy",
+      "question": "Find the mean of 2, 4, and 6.",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "The mean is (2 + 4 + 6) ÷ 3 = 4."
+    },
+    {
+      "id": "mq4_005",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_mean_deviation",
+      "difficulty": "medium",
+      "question": "Find the mean absolute deviation of 2, 4, and 6.",
+      "options": [
+        "1",
+        "4/3",
+        "2",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "The mean is 4. The absolute deviations are 2, 0, and 2. Their mean is 4/3."
+    },
+    {
+      "id": "mq4_006",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_mean_deviation",
+      "difficulty": "hard",
+      "question": "The mean of 4, 6, 8, and 10 is 7. What is the mean absolute deviation?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "The absolute deviations are 3, 1, 1, and 3. Their mean is 8 ÷ 4 = 2."
+    },
+    {
+      "id": "mq4_007",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_standard_deviation",
+      "difficulty": "easy",
+      "question": "What does standard deviation describe?",
+      "options": [
+        "The largest value only",
+        "How spread out data values are",
+        "The number of data values",
+        "The middle value"
+      ],
+      "answer": 1,
+      "explanation": "Standard deviation measures how spread out values are from the mean."
+    },
+    {
+      "id": "mq4_008",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_standard_deviation",
+      "difficulty": "medium",
+      "question": "What is the population standard deviation of 4, 4, 4, and 4?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "Every value equals the mean, so all deviations are zero."
+    },
+    {
+      "id": "mq4_009",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_standard_deviation",
+      "difficulty": "hard",
+      "question": "Find the population standard deviation of 2, 4, and 6. Round to two decimal places.",
+      "options": [
+        "1.00",
+        "1.63",
+        "2.00",
+        "2.45"
+      ],
+      "answer": 1,
+      "explanation": "The mean is 4. The squared deviations are 4, 0, and 4. Population variance = 8/3. Its square root is approximately 1.63."
+    },
+    {
+      "id": "mq4_010",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_graphs",
+      "difficulty": "easy",
+      "question": "Which graph is best for comparing quantities in different categories?",
+      "options": [
+        "Bar graph",
+        "Line graph",
+        "Circle graph",
+        "Scatter plot"
+      ],
+      "answer": 0,
+      "explanation": "A bar graph compares quantities across categories."
+    },
+    {
+      "id": "mq4_011",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_graphs",
+      "difficulty": "medium",
+      "question": "A line graph shows sales increasing from 10 to 25 units. What is the increase?",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "The increase is 25 - 10 = 15 units."
+    },
+    {
+      "id": "mq4_012",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_graphs",
+      "difficulty": "hard",
+      "question": "A circle graph represents 200 students. If 30% chose basketball, how many students chose basketball?",
+      "options": [
+        "30",
+        "40",
+        "60",
+        "80"
+      ],
+      "answer": 2,
+      "explanation": "30% of 200 = 0.30 × 200 = 60 students."
+    },
+    {
+      "id": "mq4_013",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_primary_secondary",
+      "difficulty": "easy",
+      "question": "Which is an example of primary data?",
+      "options": [
+        "A survey you personally conduct",
+        "A published textbook table",
+        "A newspaper article",
+        "A government report written by others"
+      ],
+      "answer": 0,
+      "explanation": "Primary data is collected firsthand by the researcher."
+    },
+    {
+      "id": "mq4_014",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_primary_secondary",
+      "difficulty": "medium",
+      "question": "A student uses a published census report for a project. What type of data is this?",
+      "options": [
+        "Primary data",
+        "Secondary data",
+        "Experimental data",
+        "Unrecorded data"
+      ],
+      "answer": 1,
+      "explanation": "A published report created by another source is secondary data."
+    },
+    {
+      "id": "mq4_015",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_primary_secondary",
+      "difficulty": "hard",
+      "question": "A researcher interviews 50 residents and also studies an existing government report. Which statement is correct?",
+      "options": [
+        "Both sources are primary data",
+        "Both sources are secondary data",
+        "The interviews are primary and the report is secondary",
+        "The interviews are secondary and the report is primary"
+      ],
+      "answer": 2,
+      "explanation": "The interviews are firsthand information, while the existing report was previously collected."
+    },
+    {
+      "id": "mq4_016",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_experimental_probability",
+      "difficulty": "easy",
+      "question": "A coin is tossed 20 times and lands on heads 12 times. What is the experimental probability of heads?",
+      "options": [
+        "1/5",
+        "1/2",
+        "3/5",
+        "4/5"
+      ],
+      "answer": 2,
+      "explanation": "Experimental probability = 12/20 = 3/5."
+    },
+    {
+      "id": "mq4_017",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_experimental_probability",
+      "difficulty": "medium",
+      "question": "A spinner lands on blue 18 times in 60 spins. What is the experimental probability of blue?",
+      "options": [
+        "1/5",
+        "3/10",
+        "1/2",
+        "3/5"
+      ],
+      "answer": 1,
+      "explanation": "18/60 simplifies to 3/10."
+    },
+    {
+      "id": "mq4_018",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_experimental_probability",
+      "difficulty": "hard",
+      "question": "A basketball player makes 42 shots out of 60 attempts. Based on this result, how many shots would be expected to be made in 100 attempts?",
+      "options": [
+        "60",
+        "65",
+        "70",
+        "75"
+      ],
+      "answer": 2,
+      "explanation": "The experimental rate is 42/60 = 0.7. Then 0.7 × 100 = 70."
+    },
+    {
+      "id": "mq4_019",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_theoretical_probability",
+      "difficulty": "easy",
+      "question": "What is the probability of getting heads when tossing a fair coin?",
+      "options": [
+        "0",
+        "1/4",
+        "1/2",
+        "1"
+      ],
+      "answer": 2,
+      "explanation": "There is one favorable outcome out of two equally likely outcomes."
+    },
+    {
+      "id": "mq4_020",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_theoretical_probability",
+      "difficulty": "medium",
+      "question": "What is the probability of rolling an even number on a fair six-sided die?",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answer": 2,
+      "explanation": "The even outcomes are 2, 4, and 6. Probability = 3/6 = 1/2."
+    },
+    {
+      "id": "mq4_021",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_theoretical_probability",
+      "difficulty": "hard",
+      "question": "A bag contains 4 red, 3 blue, and 5 green marbles. What is the probability of selecting a marble that is not green?",
+      "options": [
+        "5/12",
+        "7/12",
+        "1/2",
+        "2/3"
+      ],
+      "answer": 1,
+      "explanation": "There are 7 non-green marbles out of 12 total, so the probability is 7/12."
+    },
+    {
+      "id": "mq4_022",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_sample_space",
+      "difficulty": "easy",
+      "question": "What is the sample space when tossing one coin?",
+      "options": [
+        "Heads only",
+        "Tails only",
+        "Heads and tails",
+        "1 and 2"
+      ],
+      "answer": 2,
+      "explanation": "The possible outcomes are heads and tails."
+    },
+    {
+      "id": "mq4_023",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_sample_space",
+      "difficulty": "medium",
+      "question": "How many possible outcomes are there when rolling one standard six-sided die?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "12"
+      ],
+      "answer": 2,
+      "explanation": "The outcomes are 1, 2, 3, 4, 5, and 6."
+    },
+    {
+      "id": "mq4_024",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_sample_space",
+      "difficulty": "hard",
+      "question": "A coin is tossed and a four-sided spinner numbered 1 to 4 is spun. How many outcomes are in the sample space?",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "There are 2 coin outcomes and 4 spinner outcomes. 2 × 4 = 8."
+    },
+    {
+      "id": "mq4_025",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_counting",
+      "difficulty": "easy",
+      "question": "A student has 3 shirts and 2 pairs of pants. How many different outfits can be made using one shirt and one pair of pants?",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "By the multiplication principle, 3 × 2 = 6 outfits."
+    },
+    {
+      "id": "mq4_026",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_counting",
+      "difficulty": "medium",
+      "question": "A menu offers 4 main dishes and 3 drinks. How many different meal combinations are possible?",
+      "options": [
+        "7",
+        "9",
+        "12",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "Multiply the choices: 4 × 3 = 12 combinations."
+    },
+    {
+      "id": "mq4_027",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_counting",
+      "difficulty": "hard",
+      "question": "A code has two digits. Each digit can be 0 through 9, and digits may repeat. How many different codes are possible?",
+      "options": [
+        "20",
+        "50",
+        "90",
+        "100"
+      ],
+      "answer": 3,
+      "explanation": "There are 10 choices for each digit: 10 × 10 = 100."
+    },
+    {
+      "id": "mq4_028",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_combined_events",
+      "difficulty": "easy",
+      "question": "A coin is tossed and a die is rolled. How many possible combined outcomes are there?",
+      "options": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 3,
+      "explanation": "There are 2 coin outcomes and 6 die outcomes. 2 × 6 = 12."
+    },
+    {
+      "id": "mq4_029",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_combined_events",
+      "difficulty": "medium",
+      "question": "A coin is tossed and a fair die is rolled. What is the probability of getting heads and a 4?",
+      "options": [
+        "1/6",
+        "1/8",
+        "1/12",
+        "1/2"
+      ],
+      "answer": 2,
+      "explanation": "The events are independent: 1/2 × 1/6 = 1/12."
+    },
+    {
+      "id": "mq4_030",
+      "subject": "mathematics",
+      "grade": 8,
+      "quarter": "math_q4",
+      "categoryId": "math_combined_events",
+      "difficulty": "hard",
+      "question": "Two fair six-sided dice are rolled. What is the probability that both show an even number?",
+      "options": [
+        "1/4",
+        "1/3",
+        "1/2",
+        "2/3"
+      ],
+      "answer": 0,
+      "explanation": "Each die has probability 3/6 = 1/2 of showing an even number. Multiply: 1/2 × 1/2 = 1/4."
+    },
+    {
+      "id": "eq1_001",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_conflict",
+      "difficulty": "easy",
+      "question": "What is conflict in a story?",
+      "options": [
+        "The problem or struggle faced by characters",
+        "The place where a story happens",
+        "The lesson at the end",
+        "The list of characters"
+      ],
+      "answer": 0,
+      "explanation": "Conflict is the central struggle or problem in a story."
+    },
+    {
+      "id": "eq1_002",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_conflict",
+      "difficulty": "medium",
+      "question": "A character struggles against a powerful storm. What type of conflict is this?",
+      "options": [
+        "Character vs. character",
+        "Character vs. nature",
+        "Character vs. society",
+        "Character vs. self"
+      ],
+      "answer": 1,
+      "explanation": "The character is struggling against a force of nature."
+    },
+    {
+      "id": "eq1_003",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_conflict",
+      "difficulty": "hard",
+      "question": "A student questions an unfair school rule and tries to change it. Which conflict is most evident?",
+      "options": [
+        "Character vs. nature",
+        "Character vs. technology",
+        "Character vs. society",
+        "Character vs. self"
+      ],
+      "answer": 2,
+      "explanation": "The student is challenging a rule established by the community or institution."
+    },
+    {
+      "id": "eq1_004",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_character",
+      "difficulty": "easy",
+      "question": "What do we call a person or figure in a story?",
+      "options": [
+        "Setting",
+        "Character",
+        "Theme",
+        "Plot"
+      ],
+      "answer": 1,
+      "explanation": "A character is a person, animal, or figure that takes part in a story."
+    },
+    {
+      "id": "eq1_005",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_character",
+      "difficulty": "medium",
+      "question": "A character who changes their attitude and behavior throughout a story is called what?",
+      "options": [
+        "Static character",
+        "Dynamic character",
+        "Minor character",
+        "Flat setting"
+      ],
+      "answer": 1,
+      "explanation": "A dynamic character develops or changes during the story."
+    },
+    {
+      "id": "eq1_006",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_character",
+      "difficulty": "hard",
+      "question": "A character is described as generous through repeated actions of helping others. What method of characterization is used?",
+      "options": [
+        "Direct characterization",
+        "Indirect characterization",
+        "Setting description",
+        "Narration of the theme"
+      ],
+      "answer": 1,
+      "explanation": "Indirect characterization reveals personality through actions, speech, thoughts, and interactions."
+    },
+    {
+      "id": "eq1_007",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_plot",
+      "difficulty": "easy",
+      "question": "What is the plot of a story?",
+      "options": [
+        "The sequence of events",
+        "The author's biography",
+        "The list of difficult words",
+        "The place only"
+      ],
+      "answer": 0,
+      "explanation": "Plot is the sequence of events that make up a story."
+    },
+    {
+      "id": "eq1_008",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_plot",
+      "difficulty": "medium",
+      "question": "Which part of the plot introduces the characters and setting?",
+      "options": [
+        "Climax",
+        "Resolution",
+        "Exposition",
+        "Falling action"
+      ],
+      "answer": 2,
+      "explanation": "The exposition introduces important background information, characters, and setting."
+    },
+    {
+      "id": "eq1_009",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_plot",
+      "difficulty": "hard",
+      "question": "After the climax, the main conflict begins to settle and events lead toward the ending. What plot element is this?",
+      "options": [
+        "Exposition",
+        "Rising action",
+        "Falling action",
+        "Inciting incident"
+      ],
+      "answer": 2,
+      "explanation": "Falling action follows the climax and moves the story toward its resolution."
+    },
+    {
+      "id": "eq1_010",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_poetry",
+      "difficulty": "easy",
+      "question": "What is a stanza in poetry?",
+      "options": [
+        "A group of lines",
+        "The title only",
+        "A single letter",
+        "The author's address"
+      ],
+      "answer": 0,
+      "explanation": "A stanza is a grouped set of lines in a poem."
+    },
+    {
+      "id": "eq1_011",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_poetry",
+      "difficulty": "medium",
+      "question": "Which literary device compares two things using 'like' or 'as'?",
+      "options": [
+        "Metaphor",
+        "Simile",
+        "Hyperbole",
+        "Personification"
+      ],
+      "answer": 1,
+      "explanation": "A simile makes a comparison using 'like' or 'as'."
+    },
+    {
+      "id": "eq1_012",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_poetry",
+      "difficulty": "hard",
+      "question": "A poem describes a lonely road as a symbol of a person's difficult journey through life. What does the road mainly represent?",
+      "options": [
+        "Only a physical location",
+        "A deeper idea or experience",
+        "A character's exact age",
+        "The poem's rhyme scheme"
+      ],
+      "answer": 1,
+      "explanation": "A symbol represents an idea or meaning beyond its literal form."
+    },
+    {
+      "id": "eq1_013",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_diction",
+      "difficulty": "easy",
+      "question": "What does diction refer to?",
+      "options": [
+        "The author's choice of words",
+        "The number of pages",
+        "The story's location",
+        "The order of chapters"
+      ],
+      "answer": 0,
+      "explanation": "Diction refers to the words and language choices used by a writer or speaker."
+    },
+    {
+      "id": "eq1_014",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_diction",
+      "difficulty": "medium",
+      "question": "Which word has the most positive connotation?",
+      "options": [
+        "Cheap",
+        "Inexpensive",
+        "Stingy",
+        "Worthless"
+      ],
+      "answer": 1,
+      "explanation": "'Inexpensive' usually suggests affordability without the negative meaning of 'cheap'."
+    },
+    {
+      "id": "eq1_015",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_diction",
+      "difficulty": "hard",
+      "question": "A writer uses formal vocabulary in an academic article instead of slang. What does this choice mainly help establish?",
+      "options": [
+        "An informal conversation",
+        "An appropriate academic tone",
+        "A humorous setting",
+        "A confusing plot"
+      ],
+      "answer": 1,
+      "explanation": "Formal diction helps create a suitable tone for academic writing."
+    },
+    {
+      "id": "eq1_016",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_figures",
+      "difficulty": "easy",
+      "question": "Which figure of speech gives human qualities to nonhuman things?",
+      "options": [
+        "Simile",
+        "Personification",
+        "Alliteration",
+        "Onomatopoeia"
+      ],
+      "answer": 1,
+      "explanation": "Personification gives human characteristics to animals, objects, or ideas."
+    },
+    {
+      "id": "eq1_017",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_figures",
+      "difficulty": "medium",
+      "question": "'The classroom was a zoo.' Which figure of speech is used?",
+      "options": [
+        "Simile",
+        "Metaphor",
+        "Personification",
+        "Irony"
+      ],
+      "answer": 1,
+      "explanation": "A metaphor directly describes one thing as another to create a comparison."
+    },
+    {
+      "id": "eq1_018",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_figures",
+      "difficulty": "hard",
+      "question": "'I have told you a million times to organize your notes!' Which figure of speech is used?",
+      "options": [
+        "Hyperbole",
+        "Simile",
+        "Alliteration",
+        "Oxymoron"
+      ],
+      "answer": 0,
+      "explanation": "Hyperbole is deliberate exaggeration for emphasis."
+    },
+    {
+      "id": "eq1_019",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_context",
+      "difficulty": "easy",
+      "question": "What is context in reading?",
+      "options": [
+        "Information surrounding a word or passage",
+        "The font size",
+        "The number of paragraphs",
+        "The author's signature"
+      ],
+      "answer": 0,
+      "explanation": "Context includes surrounding words, sentences, and situations that help explain meaning."
+    },
+    {
+      "id": "eq1_020",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_context",
+      "difficulty": "medium",
+      "question": "In 'The desert was arid, with almost no rainfall,' what does 'arid' mean?",
+      "options": [
+        "Wet",
+        "Dry",
+        "Cold",
+        "Crowded"
+      ],
+      "answer": 1,
+      "explanation": "The clue 'almost no rainfall' shows that arid means very dry."
+    },
+    {
+      "id": "eq1_021",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_context",
+      "difficulty": "hard",
+      "question": "In 'Mara was reluctant to speak, hesitating before answering,' what does 'reluctant' most likely mean?",
+      "options": [
+        "Eager",
+        "Unwilling or hesitant",
+        "Confident",
+        "Excited"
+      ],
+      "answer": 1,
+      "explanation": "The phrase 'hesitating before answering' provides a context clue for reluctant."
+    },
+    {
+      "id": "eq1_022",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_point_view",
+      "difficulty": "easy",
+      "question": "Who tells the story in a narrative?",
+      "options": [
+        "The narrator",
+        "The illustrator",
+        "The publisher",
+        "The audience"
+      ],
+      "answer": 0,
+      "explanation": "The narrator is the voice that tells the story."
+    },
+    {
+      "id": "eq1_023",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_point_view",
+      "difficulty": "medium",
+      "question": "A narrator uses 'I,' 'me,' and 'my' to tell events they experienced. What point of view is this?",
+      "options": [
+        "First person",
+        "Second person",
+        "Third-person limited",
+        "Third-person omniscient"
+      ],
+      "answer": 0,
+      "explanation": "First-person narration uses pronouns such as I, me, and my."
+    },
+    {
+      "id": "eq1_024",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_point_view",
+      "difficulty": "hard",
+      "question": "A narrator reveals the thoughts and feelings of several characters. Which point of view is most likely used?",
+      "options": [
+        "First person",
+        "Second person",
+        "Third-person omniscient",
+        "Third-person limited"
+      ],
+      "answer": 2,
+      "explanation": "An omniscient narrator can reveal the inner thoughts of multiple characters."
+    },
+    {
+      "id": "eq1_025",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_literary_writing",
+      "difficulty": "easy",
+      "question": "What is the purpose of a descriptive paragraph?",
+      "options": [
+        "To describe a person, place, object, or experience",
+        "To list only mathematical answers",
+        "To give directions only",
+        "To present a debate"
+      ],
+      "answer": 0,
+      "explanation": "Descriptive writing uses details to help readers imagine a subject."
+    },
+    {
+      "id": "eq1_026",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_literary_writing",
+      "difficulty": "medium",
+      "question": "Which sentence uses sensory details?",
+      "options": [
+        "The room was there.",
+        "The warm bread smelled sweet and felt soft.",
+        "She went home.",
+        "The event happened yesterday."
+      ],
+      "answer": 1,
+      "explanation": "The sentence appeals to the senses of smell and touch."
+    },
+    {
+      "id": "eq1_027",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q1",
+      "categoryId": "eng_literary_writing",
+      "difficulty": "hard",
+      "question": "Which revision best improves this sentence: 'The night was dark'?",
+      "options": [
+        "The night was night.",
+        "The moonless sky covered the quiet town in darkness.",
+        "It was dark and dark.",
+        "The night happened."
+      ],
+      "answer": 1,
+      "explanation": "The revised sentence adds precise imagery and descriptive detail."
+    },
+    {
+      "id": "eq2_001",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_persuasive",
+      "difficulty": "easy",
+      "question": "What is the main purpose of persuasive writing?",
+      "options": [
+        "To entertain with imaginary events",
+        "To convince readers to accept an idea or take action",
+        "To describe a place",
+        "To list historical dates"
+      ],
+      "answer": 1,
+      "explanation": "Persuasive writing aims to influence the reader's opinion or actions."
+    },
+    {
+      "id": "eq2_002",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_persuasive",
+      "difficulty": "medium",
+      "question": "Which sentence is the strongest persuasive statement?",
+      "options": [
+        "Some students like reading.",
+        "Reading is a common activity.",
+        "Schools should provide more reading time because it improves vocabulary and comprehension.",
+        "Books have many pages."
+      ],
+      "answer": 2,
+      "explanation": "It clearly states a position and gives reasons to support it."
+    },
+    {
+      "id": "eq2_003",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_persuasive",
+      "difficulty": "hard",
+      "question": "A writer argues that the school should reduce plastic waste. Which approach would make the argument most convincing?",
+      "options": [
+        "Use only personal insults",
+        "Present reliable evidence and practical solutions",
+        "Repeat the opinion without support",
+        "Ignore opposing views completely"
+      ],
+      "answer": 1,
+      "explanation": "Reliable evidence and realistic solutions strengthen a persuasive argument."
+    },
+    {
+      "id": "eq2_004",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_diction_style",
+      "difficulty": "easy",
+      "question": "Which word is most appropriate for a formal school report?",
+      "options": [
+        "Kids",
+        "Children",
+        "Dudes",
+        "Guys"
+      ],
+      "answer": 1,
+      "explanation": "'Children' is more suitable for formal academic writing."
+    },
+    {
+      "id": "eq2_005",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_diction_style",
+      "difficulty": "medium",
+      "question": "Which sentence has a formal writing style?",
+      "options": [
+        "The results were really cool.",
+        "The findings indicate a significant improvement.",
+        "The experiment was kinda awesome.",
+        "We got lots of stuff."
+      ],
+      "answer": 1,
+      "explanation": "The sentence uses precise and formal academic language."
+    },
+    {
+      "id": "eq2_006",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_diction_style",
+      "difficulty": "hard",
+      "question": "A writer changes slang expressions into precise academic vocabulary. What is the main effect?",
+      "options": [
+        "It makes the text less clear",
+        "It creates a more appropriate formal tone",
+        "It changes the topic",
+        "It removes all supporting details"
+      ],
+      "answer": 1,
+      "explanation": "Appropriate diction helps match the style and purpose of academic writing."
+    },
+    {
+      "id": "eq2_007",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_transition",
+      "difficulty": "easy",
+      "question": "Which transition word shows contrast?",
+      "options": [
+        "Furthermore",
+        "Similarly",
+        "However",
+        "Therefore"
+      ],
+      "answer": 2,
+      "explanation": "'However' introduces a contrasting idea."
+    },
+    {
+      "id": "eq2_008",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_transition",
+      "difficulty": "medium",
+      "question": "Choose the best transition: 'The team practiced every day. _____, it improved its performance.'",
+      "options": [
+        "However",
+        "As a result",
+        "For example",
+        "Meanwhile"
+      ],
+      "answer": 1,
+      "explanation": "'As a result' shows that improvement followed from regular practice."
+    },
+    {
+      "id": "eq2_009",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_transition",
+      "difficulty": "hard",
+      "question": "Which transition best completes the sentence? 'The proposal is affordable; _____, it can be implemented next month.'",
+      "options": [
+        "Nevertheless",
+        "In addition",
+        "On the contrary",
+        "Although"
+      ],
+      "answer": 1,
+      "explanation": "'In addition' adds another supporting point."
+    },
+    {
+      "id": "eq2_010",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_visual",
+      "difficulty": "easy",
+      "question": "What is a visual text?",
+      "options": [
+        "A text that communicates using images or visual elements",
+        "A text made only of spoken words",
+        "A text with no message",
+        "A list of unrelated numbers"
+      ],
+      "answer": 0,
+      "explanation": "Visual texts use images, symbols, layout, and other visual elements to communicate."
+    },
+    {
+      "id": "eq2_011",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_visual",
+      "difficulty": "medium",
+      "question": "An infographic uses a large red warning symbol beside a safety message. What is the symbol mainly intended to do?",
+      "options": [
+        "Decorate the page only",
+        "Draw attention to an important warning",
+        "Hide the main message",
+        "Show the author's biography"
+      ],
+      "answer": 1,
+      "explanation": "The warning symbol emphasizes an important safety message."
+    },
+    {
+      "id": "eq2_012",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_visual",
+      "difficulty": "hard",
+      "question": "When analyzing a public information poster, which combination is most useful?",
+      "options": [
+        "Only the number of colors",
+        "The message, intended audience, images, and layout",
+        "Only the paper size",
+        "Only the artist's name"
+      ],
+      "answer": 1,
+      "explanation": "These elements help explain how the poster communicates with its audience."
+    },
+    {
+      "id": "eq2_013",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_evidence",
+      "difficulty": "easy",
+      "question": "What is evidence in an argument?",
+      "options": [
+        "Information used to support a claim",
+        "An unrelated personal story",
+        "A decorative heading",
+        "A question without an answer"
+      ],
+      "answer": 0,
+      "explanation": "Evidence provides support for a claim or position."
+    },
+    {
+      "id": "eq2_014",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_evidence",
+      "difficulty": "medium",
+      "question": "Which is the strongest evidence for a claim that regular exercise benefits students?",
+      "options": [
+        "My friend says exercise is fun.",
+        "A reliable study showing improved fitness among active students.",
+        "An anonymous online comment.",
+        "A fictional story about an athlete."
+      ],
+      "answer": 1,
+      "explanation": "A reliable study provides relevant research-based evidence."
+    },
+    {
+      "id": "eq2_015",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_evidence",
+      "difficulty": "hard",
+      "question": "A writer supports a claim using a recent study from a recognized research institution. What should readers examine to judge the evidence?",
+      "options": [
+        "Only the title of the study",
+        "The research method, source credibility, and relevance",
+        "Only the length of the report",
+        "The writer's favorite subject"
+      ],
+      "answer": 1,
+      "explanation": "Evaluating methods, credibility, and relevance helps determine whether evidence is trustworthy."
+    },
+    {
+      "id": "eq2_016",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_fact_opinion",
+      "difficulty": "easy",
+      "question": "Which statement is a fact?",
+      "options": [
+        "Chocolate is the best flavor.",
+        "The Philippines is an archipelago.",
+        "Summer is the nicest season.",
+        "Math is the most difficult subject."
+      ],
+      "answer": 1,
+      "explanation": "The Philippines being an archipelago is verifiable information."
+    },
+    {
+      "id": "eq2_017",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_fact_opinion",
+      "difficulty": "medium",
+      "question": "Which sentence expresses an opinion?",
+      "options": [
+        "Water freezes at 0°C under standard atmospheric pressure.",
+        "A week has seven days.",
+        "Reading novels is more enjoyable than watching movies.",
+        "The Earth revolves around the Sun."
+      ],
+      "answer": 2,
+      "explanation": "Enjoyment is a personal judgment that can differ among people."
+    },
+    {
+      "id": "eq2_018",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_fact_opinion",
+      "difficulty": "hard",
+      "question": "A statement says, 'The new library is the most beautiful building in town.' How should it be classified?",
+      "options": [
+        "A verifiable fact",
+        "An opinion because beauty is subjective",
+        "A scientific law",
+        "A historical date"
+      ],
+      "answer": 1,
+      "explanation": "The judgment of beauty depends on personal preference."
+    },
+    {
+      "id": "eq2_019",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_claims",
+      "difficulty": "easy",
+      "question": "What is a claim in persuasive writing?",
+      "options": [
+        "A statement that expresses a position",
+        "A list of page numbers",
+        "A character in a story",
+        "A sentence with no meaning"
+      ],
+      "answer": 0,
+      "explanation": "A claim is the main position or assertion an argument seeks to support."
+    },
+    {
+      "id": "eq2_020",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_claims",
+      "difficulty": "medium",
+      "question": "Which is a clear claim about school recycling?",
+      "options": [
+        "Recycling bins are usually colorful.",
+        "Our school should provide recycling bins in every classroom.",
+        "Some students bring bags.",
+        "Waste is found in many places."
+      ],
+      "answer": 1,
+      "explanation": "It states a clear position that can be supported with reasons and evidence."
+    },
+    {
+      "id": "eq2_021",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_claims",
+      "difficulty": "hard",
+      "question": "A writer claims that students should learn basic financial literacy. Which reason best supports this claim?",
+      "options": [
+        "Money has different colors.",
+        "Financial knowledge helps students make informed spending and saving decisions.",
+        "Some people carry wallets.",
+        "Many stores have signs."
+      ],
+      "answer": 1,
+      "explanation": "The reason directly explains a practical benefit of financial literacy."
+    },
+    {
+      "id": "eq2_022",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_propaganda",
+      "difficulty": "easy",
+      "question": "What is propaganda?",
+      "options": [
+        "Communication designed to influence people's opinions or actions",
+        "A neutral list of measurements",
+        "A type of mathematical equation",
+        "A fictional character"
+      ],
+      "answer": 0,
+      "explanation": "Propaganda uses messages and techniques to influence an audience."
+    },
+    {
+      "id": "eq2_023",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_propaganda",
+      "difficulty": "medium",
+      "question": "An advertisement says, 'Everyone is buying this product, so you should too!' Which technique is being used?",
+      "options": [
+        "Bandwagon",
+        "Scientific evidence",
+        "Definition",
+        "Chronological order"
+      ],
+      "answer": 0,
+      "explanation": "Bandwagon encourages people to follow what appears to be popular."
+    },
+    {
+      "id": "eq2_024",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_propaganda",
+      "difficulty": "hard",
+      "question": "A campaign presents only positive details about a proposal and ignores known disadvantages. Which technique is most evident?",
+      "options": [
+        "Balanced reporting",
+        "Card stacking",
+        "Chronological narration",
+        "Dictionary definition"
+      ],
+      "answer": 1,
+      "explanation": "Card stacking selectively presents information to favor one side."
+    },
+    {
+      "id": "eq2_025",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_ethos_logos_pathos",
+      "difficulty": "easy",
+      "question": "Which persuasive appeal focuses on the credibility or trustworthiness of the speaker?",
+      "options": [
+        "Ethos",
+        "Pathos",
+        "Logos",
+        "Irony"
+      ],
+      "answer": 0,
+      "explanation": "Ethos appeals to the credibility and character of the speaker or writer."
+    },
+    {
+      "id": "eq2_026",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_ethos_logos_pathos",
+      "difficulty": "medium",
+      "question": "A writer uses statistics and logical explanations to support an argument. Which appeal is used?",
+      "options": [
+        "Ethos",
+        "Pathos",
+        "Logos",
+        "Hyperbole"
+      ],
+      "answer": 2,
+      "explanation": "Logos appeals to logic and reason through facts and evidence."
+    },
+    {
+      "id": "eq2_027",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_ethos_logos_pathos",
+      "difficulty": "hard",
+      "question": "A charity advertisement tells a moving story about a family needing help to encourage donations. Which appeal is emphasized?",
+      "options": [
+        "Ethos",
+        "Pathos",
+        "Logos",
+        "Alliteration"
+      ],
+      "answer": 1,
+      "explanation": "Pathos appeals to the audience's emotions."
+    },
+    {
+      "id": "eq2_028",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_author_audience",
+      "difficulty": "easy",
+      "question": "Who is the audience of a text?",
+      "options": [
+        "The people the text is intended for",
+        "The person who printed the paper",
+        "The book's publisher only",
+        "The person who designed the cover"
+      ],
+      "answer": 0,
+      "explanation": "The audience is the group of readers or listeners the message targets."
+    },
+    {
+      "id": "eq2_029",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_author_audience",
+      "difficulty": "medium",
+      "question": "A guide explains internet safety using simple examples for young learners. Who is its likely audience?",
+      "options": [
+        "Young learners",
+        "Professional pilots",
+        "Marine engineers",
+        "Ancient historians"
+      ],
+      "answer": 0,
+      "explanation": "The simple language and examples suggest the guide is designed for young learners."
+    },
+    {
+      "id": "eq2_030",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_author_audience",
+      "difficulty": "hard",
+      "question": "Why should a writer consider the audience before choosing language and examples?",
+      "options": [
+        "To make every text exactly the same",
+        "To make the message appropriate and understandable for its readers",
+        "To avoid having a clear purpose",
+        "To increase the number of paragraphs"
+      ],
+      "answer": 1,
+      "explanation": "Audience awareness helps writers choose suitable language, details, and tone."
+    },
+    {
+      "id": "eq2_031",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_quote_paraphrase",
+      "difficulty": "easy",
+      "question": "What is a direct quotation?",
+      "options": [
+        "The exact words from a source, placed in quotation marks",
+        "A summary written in new words",
+        "A personal opinion",
+        "A list of unrelated ideas"
+      ],
+      "answer": 0,
+      "explanation": "A direct quotation repeats the source's exact wording and should be properly cited."
+    },
+    {
+      "id": "eq2_032",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_quote_paraphrase",
+      "difficulty": "medium",
+      "question": "What does paraphrasing mean?",
+      "options": [
+        "Copying a passage word for word",
+        "Restating information in your own words while keeping its meaning",
+        "Removing the source's main idea",
+        "Changing only the font"
+      ],
+      "answer": 1,
+      "explanation": "Paraphrasing restates a source's idea using different wording and sentence structure."
+    },
+    {
+      "id": "eq2_033",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_quote_paraphrase",
+      "difficulty": "hard",
+      "question": "A student paraphrases a researcher's idea in original wording. What should the student still do?",
+      "options": [
+        "Remove all references",
+        "Cite the original source",
+        "Claim the idea as entirely their own",
+        "Change the author's name"
+      ],
+      "answer": 1,
+      "explanation": "Paraphrased ideas still require attribution to the original source."
+    },
+    {
+      "id": "eq2_034",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_thesis",
+      "difficulty": "easy",
+      "question": "What is a thesis statement?",
+      "options": [
+        "The central idea or position of a text",
+        "A list of difficult words",
+        "The final page number",
+        "A character's dialogue"
+      ],
+      "answer": 0,
+      "explanation": "A thesis statement expresses the central argument or controlling idea."
+    },
+    {
+      "id": "eq2_035",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_thesis",
+      "difficulty": "medium",
+      "question": "Which is the strongest thesis statement for an essay about school gardens?",
+      "options": [
+        "Gardens are green.",
+        "This essay is about plants.",
+        "Schools should establish gardens because they support science learning and environmental awareness.",
+        "Some plants need water."
+      ],
+      "answer": 2,
+      "explanation": "It presents a focused position and gives two reasons that can be developed."
+    },
+    {
+      "id": "eq2_036",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_thesis",
+      "difficulty": "hard",
+      "question": "Which quality makes a thesis statement effective in an argumentative essay?",
+      "options": [
+        "It is vague and unrelated to the topic.",
+        "It states a clear, focused, and arguable position.",
+        "It contains only a question.",
+        "It repeats the title without an idea."
+      ],
+      "answer": 1,
+      "explanation": "An effective argumentative thesis presents a clear position that can be supported."
+    },
+    {
+      "id": "eq2_037",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_persuasive_writing",
+      "difficulty": "easy",
+      "question": "Which part of a persuasive essay usually introduces the topic and main claim?",
+      "options": [
+        "Introduction",
+        "Conclusion",
+        "Reference list",
+        "Appendix"
+      ],
+      "answer": 0,
+      "explanation": "The introduction presents the topic and usually states the thesis or claim."
+    },
+    {
+      "id": "eq2_038",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_persuasive_writing",
+      "difficulty": "medium",
+      "question": "What should a persuasive essay body paragraph include?",
+      "options": [
+        "A claim or reason supported by evidence and explanation",
+        "Only unrelated jokes",
+        "Only the title",
+        "A list of characters"
+      ],
+      "answer": 0,
+      "explanation": "Body paragraphs develop the argument with reasons, evidence, and explanations."
+    },
+    {
+      "id": "eq2_039",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q2",
+      "categoryId": "eng_persuasive_writing",
+      "difficulty": "hard",
+      "question": "Which conclusion is most effective for a persuasive essay?",
+      "options": [
+        "It introduces an unrelated topic.",
+        "It restates the main position, summarizes key reasons, and leaves a meaningful final thought.",
+        "It copies the introduction word for word.",
+        "It adds unsupported facts that were never discussed."
+      ],
+      "answer": 1,
+      "explanation": "A strong conclusion reinforces the argument and gives the reader a clear final message."
+    },
+    {
+      "id": "eq3_001",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_editorials",
+      "difficulty": "easy",
+      "question": "What is an editorial?",
+      "options": [
+        "An article expressing a publication's opinion about an issue",
+        "A fictional short story",
+        "A list of dictionary words",
+        "A weather report"
+      ],
+      "answer": 0,
+      "explanation": "An editorial presents an opinion or position about an issue."
+    },
+    {
+      "id": "eq3_002",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_editorials",
+      "difficulty": "medium",
+      "question": "What is the main purpose of an editorial?",
+      "options": [
+        "To entertain with fantasy",
+        "To present a viewpoint and support it with reasons",
+        "To list unrelated events",
+        "To describe a character"
+      ],
+      "answer": 1,
+      "explanation": "Editorials aim to explain and support a position on an issue."
+    },
+    {
+      "id": "eq3_003",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_editorials",
+      "difficulty": "hard",
+      "question": "Which feature makes an editorial argument more convincing?",
+      "options": [
+        "Unsupported accusations",
+        "Relevant evidence and clear reasoning",
+        "Unrelated jokes",
+        "Repeated slogans without explanation"
+      ],
+      "answer": 1,
+      "explanation": "Evidence and logical reasoning help readers evaluate the editorial's position."
+    },
+    {
+      "id": "eq3_004",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_sports",
+      "difficulty": "easy",
+      "question": "What is the main subject of a sports article?",
+      "options": [
+        "A sporting event or athletic activity",
+        "A cooking recipe",
+        "A science experiment only",
+        "A fictional kingdom"
+      ],
+      "answer": 0,
+      "explanation": "Sports articles report or discuss games, athletes, teams, and sporting events."
+    },
+    {
+      "id": "eq3_005",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_sports",
+      "difficulty": "medium",
+      "question": "Which detail is most important in a report about a basketball game?",
+      "options": [
+        "The reporter's favorite food",
+        "The final score and important game events",
+        "The color of the reporter's shoes",
+        "An unrelated school announcement"
+      ],
+      "answer": 1,
+      "explanation": "The score and key events communicate what happened in the game."
+    },
+    {
+      "id": "eq3_006",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_sports",
+      "difficulty": "hard",
+      "question": "A sports report describes a team's strategy, key plays, and turning point. What does this help readers understand?",
+      "options": [
+        "Only the players' clothing",
+        "How the game developed and why its result occurred",
+        "The history of every sport",
+        "The reporter's personal schedule"
+      ],
+      "answer": 1,
+      "explanation": "These details explain the development and outcome of the match."
+    },
+    {
+      "id": "eq3_007",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_scitech",
+      "difficulty": "easy",
+      "question": "What does a science and technology article commonly explain?",
+      "options": [
+        "Scientific discoveries and technological developments",
+        "Only imaginary adventures",
+        "Personal shopping lists",
+        "Unrelated poems"
+      ],
+      "answer": 0,
+      "explanation": "Science and technology articles communicate discoveries, research, and innovations."
+    },
+    {
+      "id": "eq3_008",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_scitech",
+      "difficulty": "medium",
+      "question": "Which source is most appropriate for checking a scientific discovery?",
+      "options": [
+        "An anonymous rumor",
+        "A recognized scientific journal or research institution",
+        "An unrelated advertisement",
+        "An unverified social media comment"
+      ],
+      "answer": 1,
+      "explanation": "Scientific journals and research institutions can provide credible information."
+    },
+    {
+      "id": "eq3_009",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_scitech",
+      "difficulty": "hard",
+      "question": "A technology article reports that a new device may improve water quality. What should a careful reader examine?",
+      "options": [
+        "Only the device's appearance",
+        "The research results, testing method, and limitations",
+        "Only the headline",
+        "The author's favorite device"
+      ],
+      "answer": 1,
+      "explanation": "Research methods, results, and limitations help readers judge the claim."
+    },
+    {
+      "id": "eq3_010",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic",
+      "difficulty": "easy",
+      "question": "What is journalism mainly concerned with?",
+      "options": [
+        "Gathering and reporting information about events",
+        "Creating imaginary magic spells",
+        "Writing only personal diaries",
+        "Solving mathematical equations"
+      ],
+      "answer": 0,
+      "explanation": "Journalism gathers, verifies, and communicates information to the public."
+    },
+    {
+      "id": "eq3_011",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic",
+      "difficulty": "medium",
+      "question": "Which set contains the common five Ws used in news reporting?",
+      "options": [
+        "Who, What, When, Where, Why",
+        "Which, Whose, Would, Was, Were",
+        "Write, Read, Watch, Walk, Work",
+        "Where, Weather, Water, World, Word"
+      ],
+      "answer": 0,
+      "explanation": "The five Ws help journalists organize essential information about an event."
+    },
+    {
+      "id": "eq3_012",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic",
+      "difficulty": "hard",
+      "question": "Why should a journalist verify information before publishing a report?",
+      "options": [
+        "To make the report longer",
+        "To reduce errors and avoid spreading misinformation",
+        "To make every report an opinion",
+        "To remove all sources"
+      ],
+      "answer": 1,
+      "explanation": "Verification helps ensure that published information is accurate and trustworthy."
+    },
+    {
+      "id": "eq3_013",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_language",
+      "difficulty": "easy",
+      "question": "Which quality is important in news writing?",
+      "options": [
+        "Clarity",
+        "Confusion",
+        "Exaggeration",
+        "Unrelated details"
+      ],
+      "answer": 0,
+      "explanation": "Clear language helps readers understand the news accurately."
+    },
+    {
+      "id": "eq3_014",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_language",
+      "difficulty": "medium",
+      "question": "Which sentence is most appropriate for a factual news report?",
+      "options": [
+        "The event was totally amazing and unbelievable!",
+        "The council approved the new project on Monday.",
+        "Everyone knows the project is perfect.",
+        "I think the council made a brilliant choice."
+      ],
+      "answer": 1,
+      "explanation": "The sentence uses direct, factual language without unnecessary opinion."
+    },
+    {
+      "id": "eq3_015",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_language",
+      "difficulty": "hard",
+      "question": "Why do journalists often prefer precise verbs and specific details?",
+      "options": [
+        "To make reports difficult to read",
+        "To communicate events accurately and efficiently",
+        "To hide the main information",
+        "To replace evidence with emotion"
+      ],
+      "answer": 1,
+      "explanation": "Precise language improves accuracy and makes reports easier to understand."
+    },
+    {
+      "id": "eq3_016",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_inference",
+      "difficulty": "easy",
+      "question": "What is an inference?",
+      "options": [
+        "A conclusion based on clues and information",
+        "A direct copy of a sentence",
+        "A random guess without clues",
+        "A list of titles"
+      ],
+      "answer": 0,
+      "explanation": "An inference combines clues with what the reader already knows."
+    },
+    {
+      "id": "eq3_017",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_inference",
+      "difficulty": "medium",
+      "question": "A report says that dark clouds gathered and people opened their umbrellas. What can you infer?",
+      "options": [
+        "It may rain soon or is already raining",
+        "The sun is extremely bright",
+        "Everyone is going swimming",
+        "The weather will never change"
+      ],
+      "answer": 0,
+      "explanation": "Dark clouds and umbrellas suggest rainy weather."
+    },
+    {
+      "id": "eq3_018",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_inference",
+      "difficulty": "hard",
+      "question": "A news report says a town's water supply decreased after several months without rain. Which inference is best supported?",
+      "options": [
+        "The town may be experiencing a drought",
+        "The town has too much rainfall",
+        "The water supply is unlimited",
+        "The report is about a sports event"
+      ],
+      "answer": 0,
+      "explanation": "A prolonged lack of rain can reduce available water supplies."
+    },
+    {
+      "id": "eq3_019",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_visual_news",
+      "difficulty": "easy",
+      "question": "What is a photograph in a news article mainly used for?",
+      "options": [
+        "To provide visual information about an event",
+        "To replace every written detail",
+        "To decorate without purpose",
+        "To hide the article's topic"
+      ],
+      "answer": 0,
+      "explanation": "News photographs help readers visualize events and understand the report."
+    },
+    {
+      "id": "eq3_020",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_visual_news",
+      "difficulty": "medium",
+      "question": "What does a caption usually provide beneath a news photograph?",
+      "options": [
+        "An explanation identifying or describing the image",
+        "A completely unrelated story",
+        "A list of advertisements",
+        "A fictional ending"
+      ],
+      "answer": 0,
+      "explanation": "Captions explain important details about the photograph."
+    },
+    {
+      "id": "eq3_021",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_visual_news",
+      "difficulty": "hard",
+      "question": "Why should readers consider the source and context of a news photograph?",
+      "options": [
+        "Images can be misleading when presented without context",
+        "Every photograph is automatically accurate",
+        "Captions never provide useful information",
+        "Images cannot communicate meaning"
+      ],
+      "answer": 0,
+      "explanation": "Context and source information help readers interpret images responsibly."
+    },
+    {
+      "id": "eq3_022",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_credibility",
+      "difficulty": "easy",
+      "question": "What does credibility mean when evaluating a source?",
+      "options": [
+        "How trustworthy and reliable it is",
+        "How colorful its website looks",
+        "How many pictures it contains",
+        "How long its title is"
+      ],
+      "answer": 0,
+      "explanation": "Credibility refers to whether a source can be trusted."
+    },
+    {
+      "id": "eq3_023",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_credibility",
+      "difficulty": "medium",
+      "question": "Which is a good way to check whether an online news story is credible?",
+      "options": [
+        "Check its author, date, evidence, and other reliable reports",
+        "Believe it because it has many likes",
+        "Share it before reading",
+        "Trust every anonymous comment"
+      ],
+      "answer": 0,
+      "explanation": "Checking authorship, dates, evidence, and independent confirmation helps evaluate reliability."
+    },
+    {
+      "id": "eq3_024",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_credibility",
+      "difficulty": "hard",
+      "question": "Two websites report different information about the same event. What is the best next step?",
+      "options": [
+        "Choose the more dramatic headline",
+        "Compare their evidence and consult reliable primary sources",
+        "Believe the first website automatically",
+        "Ignore all available information"
+      ],
+      "answer": 1,
+      "explanation": "Comparing evidence and primary sources helps resolve conflicting reports."
+    },
+    {
+      "id": "eq3_025",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_evidence",
+      "difficulty": "easy",
+      "question": "What is a source in a news report?",
+      "options": [
+        "Where information comes from",
+        "The article's font size",
+        "The reporter's lunch",
+        "The paper's color"
+      ],
+      "answer": 0,
+      "explanation": "A source is a person, document, record, or other origin of information."
+    },
+    {
+      "id": "eq3_026",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_evidence",
+      "difficulty": "medium",
+      "question": "Which evidence is strongest for reporting the official result of an election?",
+      "options": [
+        "An official election commission record",
+        "An unverified online comment",
+        "A rumor from a neighbor",
+        "A fictional story"
+      ],
+      "answer": 0,
+      "explanation": "An official election record is a direct and authoritative source for the result."
+    },
+    {
+      "id": "eq3_027",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_evidence",
+      "difficulty": "hard",
+      "question": "Why might a journalist interview several independent witnesses?",
+      "options": [
+        "To compare accounts and build a more complete report",
+        "To guarantee every witness agrees",
+        "To avoid checking facts",
+        "To make the story fictional"
+      ],
+      "answer": 0,
+      "explanation": "Independent accounts can help journalists compare details and understand an event more fully."
+    },
+    {
+      "id": "eq3_028",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_media_ethics",
+      "difficulty": "easy",
+      "question": "What does media ethics involve?",
+      "options": [
+        "Responsible and fair practices in communicating information",
+        "Making up facts for attention",
+        "Publishing private information without reason",
+        "Changing quotes to mislead readers"
+      ],
+      "answer": 0,
+      "explanation": "Media ethics guides responsible, accurate, and fair communication."
+    },
+    {
+      "id": "eq3_029",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_media_ethics",
+      "difficulty": "medium",
+      "question": "A journalist discovers an error in a published report. What should the journalist do?",
+      "options": [
+        "Correct the error transparently",
+        "Pretend the error does not exist",
+        "Blame an unrelated person",
+        "Delete all evidence of the correction"
+      ],
+      "answer": 0,
+      "explanation": "Correcting errors openly supports accuracy and public trust."
+    },
+    {
+      "id": "eq3_030",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_media_ethics",
+      "difficulty": "hard",
+      "question": "A news report concerns a child involved in a sensitive situation. Which action best reflects ethical reporting?",
+      "options": [
+        "Publish identifying details without permission",
+        "Protect the child's privacy and follow responsible reporting standards",
+        "Add unverified personal information",
+        "Use the child's situation only for entertainment"
+      ],
+      "answer": 1,
+      "explanation": "Ethical reporting gives special care to privacy and the welfare of children."
+    },
+    {
+      "id": "eq3_031",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_writing",
+      "difficulty": "easy",
+      "question": "What is a headline?",
+      "options": [
+        "The title of a news story",
+        "The final paragraph only",
+        "A list of sources",
+        "A photograph caption"
+      ],
+      "answer": 0,
+      "explanation": "A headline introduces the main subject of a news story."
+    },
+    {
+      "id": "eq3_032",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_writing",
+      "difficulty": "medium",
+      "question": "What is the purpose of the lead paragraph in a news report?",
+      "options": [
+        "To present the most important information early",
+        "To hide the main event",
+        "To introduce unrelated characters",
+        "To list every reference first"
+      ],
+      "answer": 0,
+      "explanation": "The lead gives readers the essential information near the beginning."
+    },
+    {
+      "id": "eq3_033",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q3",
+      "categoryId": "eng_journalistic_writing",
+      "difficulty": "hard",
+      "question": "In the inverted pyramid structure, where are the most important details usually placed?",
+      "options": [
+        "At the beginning, followed by less essential details",
+        "Only in the final sentence",
+        "In random order",
+        "Only in the headline"
+      ],
+      "answer": 0,
+      "explanation": "The inverted pyramid places the most important information first."
+    },
+    {
+      "id": "eq4_001",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_expository",
+      "difficulty": "easy",
+      "question": "What is the main purpose of expository writing?",
+      "options": [
+        "To explain or inform about a topic",
+        "To tell an imaginary adventure",
+        "To persuade using emotions only",
+        "To write a personal diary"
+      ],
+      "answer": 0,
+      "explanation": "Expository writing explains a topic using clear information."
+    },
+    {
+      "id": "eq4_002",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_expository",
+      "difficulty": "medium",
+      "question": "Which text is an example of expository writing?",
+      "options": [
+        "A fantasy story about dragons",
+        "An article explaining how earthquakes occur",
+        "A poem about friendship",
+        "A fictional dialogue"
+      ],
+      "answer": 1,
+      "explanation": "It explains a real process using factual information."
+    },
+    {
+      "id": "eq4_003",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_expository",
+      "difficulty": "hard",
+      "question": "Which structure is most appropriate for an article explaining the causes and effects of pollution?",
+      "options": [
+        "Cause and effect",
+        "Chronological biography only",
+        "Dialogue only",
+        "Rhyming pattern"
+      ],
+      "answer": 0,
+      "explanation": "Cause-and-effect organization explains why something happens and its results."
+    },
+    {
+      "id": "eq4_004",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_academic_language",
+      "difficulty": "easy",
+      "question": "What is academic language?",
+      "options": [
+        "Language commonly used in formal learning and scholarly contexts",
+        "Slang used only with friends",
+        "Words used only in jokes",
+        "Random words without meaning"
+      ],
+      "answer": 0,
+      "explanation": "Academic language is appropriate for formal learning and communication."
+    },
+    {
+      "id": "eq4_005",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_academic_language",
+      "difficulty": "medium",
+      "question": "Which sentence uses appropriate academic language?",
+      "options": [
+        "The results show a clear relationship between the two factors.",
+        "The results are super cool.",
+        "That thing did a lot of stuff.",
+        "The experiment was kinda wild."
+      ],
+      "answer": 0,
+      "explanation": "The sentence uses precise and formal vocabulary."
+    },
+    {
+      "id": "eq4_006",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_academic_language",
+      "difficulty": "hard",
+      "question": "Why is precise vocabulary important in academic writing?",
+      "options": [
+        "It makes ideas clearer and reduces misunderstanding",
+        "It makes every sentence longer",
+        "It removes the need for evidence",
+        "It makes the topic less understandable"
+      ],
+      "answer": 0,
+      "explanation": "Precise words communicate ideas accurately."
+    },
+    {
+      "id": "eq4_007",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_definitions",
+      "difficulty": "easy",
+      "question": "What is a definition?",
+      "options": [
+        "An explanation of the meaning of a word or concept",
+        "A list of characters",
+        "A personal greeting",
+        "A sequence of unrelated events"
+      ],
+      "answer": 0,
+      "explanation": "A definition explains what a word or concept means."
+    },
+    {
+      "id": "eq4_008",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_definitions",
+      "difficulty": "medium",
+      "question": "Which sentence gives a clear definition of photosynthesis?",
+      "options": [
+        "Photosynthesis is a process by which plants use light energy to make food.",
+        "Plants are beautiful.",
+        "Leaves come in many shapes.",
+        "Gardens are relaxing places."
+      ],
+      "answer": 0,
+      "explanation": "The sentence explains the meaning and basic function of photosynthesis."
+    },
+    {
+      "id": "eq4_009",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_definitions",
+      "difficulty": "hard",
+      "question": "A writer defines a technical term and then gives an example. What does the example mainly do?",
+      "options": [
+        "Clarifies how the term applies in a real situation",
+        "Changes the definition completely",
+        "Introduces an unrelated argument",
+        "Removes the need to explain the term"
+      ],
+      "answer": 0,
+      "explanation": "Examples help readers understand how a concept works."
+    },
+    {
+      "id": "eq4_010",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_research_evidence",
+      "difficulty": "easy",
+      "question": "What is research evidence?",
+      "options": [
+        "Information gathered to support a research idea or conclusion",
+        "A made-up statement",
+        "A decorative title",
+        "An unrelated opinion"
+      ],
+      "answer": 0,
+      "explanation": "Research evidence supports findings and conclusions."
+    },
+    {
+      "id": "eq4_011",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_research_evidence",
+      "difficulty": "medium",
+      "question": "Which is the strongest evidence for a research report about reading habits?",
+      "options": [
+        "Results from a properly conducted survey",
+        "A rumor from an unknown person",
+        "An unrelated advertisement",
+        "A fictional story"
+      ],
+      "answer": 0,
+      "explanation": "A properly conducted survey can provide relevant data."
+    },
+    {
+      "id": "eq4_012",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_research_evidence",
+      "difficulty": "hard",
+      "question": "Why should researchers explain how their data was collected?",
+      "options": [
+        "So readers can evaluate the reliability of the findings",
+        "So readers will ignore the results",
+        "To make the report fictional",
+        "To avoid identifying the research topic"
+      ],
+      "answer": 0,
+      "explanation": "The method allows readers to judge how trustworthy the data may be."
+    },
+    {
+      "id": "eq4_013",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_evaluate_claims",
+      "difficulty": "easy",
+      "question": "What does it mean to evaluate a claim?",
+      "options": [
+        "Examine whether the claim is supported and reasonable",
+        "Accept every claim immediately",
+        "Ignore all evidence",
+        "Copy the claim without reading"
+      ],
+      "answer": 0,
+      "explanation": "Evaluating a claim means judging its strength using evidence and reasoning."
+    },
+    {
+      "id": "eq4_014",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_evaluate_claims",
+      "difficulty": "medium",
+      "question": "A website claims that a certain study method improves test results. What should you check first?",
+      "options": [
+        "The supporting evidence and reliability of the source",
+        "The color of the website",
+        "The number of emojis",
+        "The length of the website address"
+      ],
+      "answer": 0,
+      "explanation": "Reliable evidence and sources are essential when judging claims."
+    },
+    {
+      "id": "eq4_015",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_evaluate_claims",
+      "difficulty": "hard",
+      "question": "A claim is supported by one small survey with an unclear method. What is the best evaluation?",
+      "options": [
+        "The claim needs more reliable and representative evidence",
+        "The claim is certainly true",
+        "The survey proves every person agrees",
+        "The method does not matter"
+      ],
+      "answer": 0,
+      "explanation": "A small or unclear survey may not provide enough evidence for a broad conclusion."
+    },
+    {
+      "id": "eq4_016",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_research_sources",
+      "difficulty": "easy",
+      "question": "Which is a primary source?",
+      "options": [
+        "An original interview with a person who witnessed an event",
+        "A textbook summarizing the event",
+        "A review of a history book",
+        "An encyclopedia entry"
+      ],
+      "answer": 0,
+      "explanation": "An original interview with a witness provides firsthand information."
+    },
+    {
+      "id": "eq4_017",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_research_sources",
+      "difficulty": "medium",
+      "question": "Which source is generally best for current official population statistics in the Philippines?",
+      "options": [
+        "An official government statistics agency",
+        "An anonymous social media post",
+        "A fictional novel",
+        "An unrelated product advertisement"
+      ],
+      "answer": 0,
+      "explanation": "Official statistics agencies publish population data collected through recognized methods."
+    },
+    {
+      "id": "eq4_018",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_research_sources",
+      "difficulty": "hard",
+      "question": "Why should a researcher use several credible sources when investigating a topic?",
+      "options": [
+        "To compare information and build a more balanced understanding",
+        "To make the report longer without purpose",
+        "To avoid checking facts",
+        "To ensure all sources repeat the same words"
+      ],
+      "answer": 0,
+      "explanation": "Multiple credible sources help researchers compare evidence and identify different perspectives."
+    },
+    {
+      "id": "eq4_019",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_outline",
+      "difficulty": "easy",
+      "question": "What is an outline?",
+      "options": [
+        "A plan that organizes the main ideas and supporting details",
+        "A complete list of spelling mistakes",
+        "A fictional conversation",
+        "A random collection of sentences"
+      ],
+      "answer": 0,
+      "explanation": "An outline organizes ideas before writing."
+    },
+    {
+      "id": "eq4_020",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_outline",
+      "difficulty": "medium",
+      "question": "Which part usually contains the main supporting points in an essay outline?",
+      "options": [
+        "Body",
+        "Title page only",
+        "Author's signature",
+        "Publication date"
+      ],
+      "answer": 0,
+      "explanation": "The body section contains the main points and supporting details."
+    },
+    {
+      "id": "eq4_021",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_outline",
+      "difficulty": "hard",
+      "question": "Why should supporting details be placed under the correct main heading in an outline?",
+      "options": [
+        "To show the relationship between the main idea and its supporting information",
+        "To make the outline confusing",
+        "To remove the central idea",
+        "To create unrelated sections"
+      ],
+      "answer": 0,
+      "explanation": "Organized supporting details make the structure logical and easy to follow."
+    },
+    {
+      "id": "eq4_022",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_expository_writing",
+      "difficulty": "easy",
+      "question": "Which is an important feature of expository writing?",
+      "options": [
+        "Clear explanations and factual information",
+        "Only imaginary characters",
+        "Unrelated emotional reactions",
+        "A plot twist in every paragraph"
+      ],
+      "answer": 0,
+      "explanation": "Expository writing focuses on explaining a subject clearly."
+    },
+    {
+      "id": "eq4_023",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_expository_writing",
+      "difficulty": "medium",
+      "question": "What is the purpose of using examples in an expository essay?",
+      "options": [
+        "To make explanations easier to understand",
+        "To distract readers from the topic",
+        "To replace the introduction",
+        "To make the text fictional"
+      ],
+      "answer": 0,
+      "explanation": "Examples help explain and clarify important ideas."
+    },
+    {
+      "id": "eq4_024",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_expository_writing",
+      "difficulty": "hard",
+      "question": "Which sequence is most logical for an expository essay explaining a process?",
+      "options": [
+        "Introduction, ordered steps or stages, and conclusion",
+        "Conclusion, unrelated story, and title",
+        "Random facts with no sequence",
+        "Only a list of questions"
+      ],
+      "answer": 0,
+      "explanation": "An ordered sequence helps readers understand how a process happens."
+    },
+    {
+      "id": "eq4_025",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_letter",
+      "difficulty": "easy",
+      "question": "What is the purpose of a letter?",
+      "options": [
+        "To communicate a message to a recipient",
+        "To display mathematical equations only",
+        "To list random vocabulary",
+        "To replace every conversation"
+      ],
+      "answer": 0,
+      "explanation": "A letter communicates information or a message to another person or organization."
+    },
+    {
+      "id": "eq4_026",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_letter",
+      "difficulty": "medium",
+      "question": "Which part of a formal letter identifies the person or organization receiving it?",
+      "options": [
+        "Inside address",
+        "Closing",
+        "Signature",
+        "Postscript"
+      ],
+      "answer": 0,
+      "explanation": "The inside address identifies the recipient in a formal letter."
+    },
+    {
+      "id": "eq4_027",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_letter",
+      "difficulty": "hard",
+      "question": "What should a writer consider before choosing the tone of a letter?",
+      "options": [
+        "The recipient, purpose, and situation",
+        "Only the paper color",
+        "The number of letters in the alphabet",
+        "An unrelated personal story"
+      ],
+      "answer": 0,
+      "explanation": "The recipient, purpose, and situation determine the appropriate tone."
+    },
+    {
+      "id": "eq4_028",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_formal_informal",
+      "difficulty": "easy",
+      "question": "Which greeting is most suitable for a formal letter to an unfamiliar recipient?",
+      "options": [
+        "Dear Sir or Madam,",
+        "Hey dude!",
+        "Yo!",
+        "What's up?"
+      ],
+      "answer": 0,
+      "explanation": "This is a conventional formal greeting when the recipient's name is unknown."
+    },
+    {
+      "id": "eq4_029",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_formal_informal",
+      "difficulty": "medium",
+      "question": "Which sentence is informal?",
+      "options": [
+        "I would like to request your assistance.",
+        "Hey, can you help me out?",
+        "I am writing to express my concern.",
+        "Please accept my application."
+      ],
+      "answer": 1,
+      "explanation": "The casual wording makes the sentence informal."
+    },
+    {
+      "id": "eq4_030",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_formal_informal",
+      "difficulty": "hard",
+      "question": "A student writes to the school principal requesting permission for an event. Which style is most appropriate?",
+      "options": [
+        "Formal and respectful language",
+        "Slang and jokes throughout",
+        "Text-message abbreviations",
+        "Unclear and incomplete sentences"
+      ],
+      "answer": 0,
+      "explanation": "A request to a school principal is best written in a respectful formal style."
+    },
+    {
+      "id": "eq4_031",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_register",
+      "difficulty": "easy",
+      "question": "What does language register refer to?",
+      "options": [
+        "The level or style of language used in a situation",
+        "The number of pages in a book",
+        "The color of a document",
+        "The order of alphabet letters"
+      ],
+      "answer": 0,
+      "explanation": "Register describes language choices suited to a context or audience."
+    },
+    {
+      "id": "eq4_032",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_register",
+      "difficulty": "medium",
+      "question": "Which situation usually requires a formal language register?",
+      "options": [
+        "A conversation with close friends",
+        "A research presentation to a school panel",
+        "A casual game chat",
+        "A message to a sibling about lunch"
+      ],
+      "answer": 1,
+      "explanation": "A formal presentation to a panel requires appropriate academic language."
+    },
+    {
+      "id": "eq4_033",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_register",
+      "difficulty": "hard",
+      "question": "Why might a speaker change language register during different conversations?",
+      "options": [
+        "To suit the audience, purpose, and setting",
+        "To make every conversation confusing",
+        "To avoid communicating clearly",
+        "To use the same slang in every situation"
+      ],
+      "answer": 0,
+      "explanation": "Effective communication adapts language to the situation and audience."
+    },
+    {
+      "id": "eq4_034",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_letter_writing",
+      "difficulty": "easy",
+      "question": "Which part commonly appears at the end of a formal letter before the writer's name?",
+      "options": [
+        "Complimentary close",
+        "Headline",
+        "Table of contents",
+        "Plot summary"
+      ],
+      "answer": 0,
+      "explanation": "A complimentary close such as 'Sincerely' appears before the writer's name."
+    },
+    {
+      "id": "eq4_035",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_letter_writing",
+      "difficulty": "medium",
+      "question": "Which sentence is best for a formal letter requesting a school document?",
+      "options": [
+        "Send me that paper now.",
+        "I would like to respectfully request a copy of my school record.",
+        "Hey, I need my stuff.",
+        "Give it to me whenever."
+      ],
+      "answer": 1,
+      "explanation": "The sentence is clear, polite, and appropriate for formal correspondence."
+    },
+    {
+      "id": "eq4_036",
+      "subject": "english",
+      "grade": 8,
+      "quarter": "english_q4",
+      "categoryId": "eng_letter_writing",
+      "difficulty": "hard",
+      "question": "Before sending a formal letter, what should the writer do?",
+      "options": [
+        "Review the content, grammar, tone, recipient details, and purpose",
+        "Remove the recipient's address",
+        "Add unrelated information",
+        "Ignore spelling and punctuation"
+      ],
+      "answer": 0,
+      "explanation": "Careful proofreading helps ensure the letter is accurate, clear, and appropriate."
+    }
+  ]
+}

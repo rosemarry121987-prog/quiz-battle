@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZ BATTLE - Login</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+min-height:100vh;display:grid;place-items:center;padding:20px;
+background:radial-gradient(circle at top,#12366d,#050b18 65%);
+font-family:Arial,sans-serif;color:white
+}
+.panel{
+width:100%;max-width:390px;padding:30px 24px;
+background:#0b1830;border:1px solid #167ce0;
+border-radius:18px;box-shadow:0 0 35px #007bff33
+}
+.logo{text-align:center;font-size:27px;font-weight:900;color:#35b5ff;margin-bottom:10px}
+.subtitle{text-align:center;color:#91abc9;margin-bottom:25px;font-size:13px}
+.tabs{display:flex;gap:10px;margin-bottom:22px}
+.tabs button{
+flex:1;padding:12px;border:1px solid #234a78;
+background:#102442;color:white;border-radius:8px;font-weight:bold
+}
+.tabs button.active{background:#087bff;border-color:#35b5ff}
+label{display:block;margin:14px 0 7px;color:#b9d7f5;font-size:13px}
+input{
+width:100%;padding:14px;border:1px solid #254c7c;
+background:#071225;color:white;border-radius:8px;outline:none
+}
+input:focus{border-color:#28aaff}
+.main-btn{
+width:100%;padding:14px;margin-top:22px;border:0;
+border-radius:8px;background:linear-gradient(90deg,#087bff,#00baff);
+color:white;font-weight:bold;font-size:15px
+}
+button:disabled{opacity:.6}
+#message{text-align:center;margin-top:17px;font-size:13px;min-height:18px}
+.back{display:block;text-align:center;color:#72caff;margin-top:22px;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<div class="panel">
+<div class="logo">⚡ QUIZ BATTLE</div>
+<div class="subtitle">ENTER THE ARENA. BECOME A CHAMPION.</div>
+
+<div class="tabs">
+<button type="button" id="loginTab" class="active" onclick="setMode('login')">LOGIN</button>
+<button type="button" id="registerTab" onclick="setMode('register')">REGISTER</button>
+</div>
+
+<form id="authForm">
+<label>USERNAME</label>
+<input id="username" type="text" minlength="3" maxlength="20"
+pattern="[A-Za-z0-9_]+" autocomplete="username"
+placeholder="Enter username" required>
+
+<label>PASSWORD</label>
+<input id="password" type="password" minlength="8" maxlength="72"
+autocomplete="current-password" placeholder="Enter password" required>
+
+<button class="main-btn" id="submitBtn" type="submit">LOGIN</button>
+</form>
+
+<div id="message" role="status"></div>
+<a href="/" class="back">← BACK TO HOME</a>
+</div>
+
+<script>
+let mode = "login";
+
+function setMode(newMode) {
+mode = newMode;
+document.getElementById("loginTab").classList.toggle("active",mode==="login");
+document.getElementById("registerTab").classList.toggle("active",mode==="register");
+document.getElementById("submitBtn").textContent =
+mode==="login" ? "LOGIN" : "CREATE ACCOUNT";
+document.getElementById("password").autocomplete =
+mode==="login" ? "current-password" : "new-password";
+document.getElementById("message").textContent = "";
+}
+
+document.getElementById("authForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const username=document.getElementById("username").value.trim();
+const password=document.getElementById("password").value;
+const message=document.getElementById("message");
+const button=document.getElementById("submitBtn");
+const submittedMode=mode;
+
+button.disabled=true;
+button.textContent="PLEASE WAIT...";
+message.textContent="Connecting...";
+
+try{
+const response=await fetch("/api/"+submittedMode,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({username,password})
+});
+
+const result=await response.json();
+
+if(!response.ok){
+message.style.color="#ff7777";
+message.textContent=result.message || "Something went wrong.";
+return;
+}
+
+if(submittedMode==="register"){
+setMode("login");
+document.getElementById("username").value=username;
+document.getElementById("password").value="";
+message.style.color="#42ffb0";
+message.textContent="ACCOUNT CREATED! You can now log in.";
+}else{
+message.style.color="#42ffb0";
+message.textContent="Login successful! Opening dashboard...";
+window.location.href="/dashboard.html";
+}
+
+}catch(error){
+message.style.color="#ff7777";
+message.textContent="Cannot connect to server. Please try again.";
+console.error(error);
+}finally{
+button.disabled=false;
+button.textContent=mode==="login"?"LOGIN":"CREATE ACCOUNT";
+}
+});
+</script>
+</body>
+</html>

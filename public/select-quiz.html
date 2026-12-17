@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QUIZ BATTLE | Quiz Adventure</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ font-family:Arial,sans-serif;color:#28385d;
+ background:linear-gradient(145deg,#dff7ff,#f1edff 55%,#fff0df);
+}
+.container{max-width:650px;margin:25px auto}
+.top{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:25px;
+}
+.logo{font-size:21px;font-weight:1000;color:#3978ff}
+.back{
+ text-decoration:none;background:white;color:#52658d;
+ padding:11px 15px;border-radius:14px;font-weight:bold;
+ box-shadow:0 4px 0 #d4e0f5;
+}
+.hero{
+ text-align:center;padding:10px 5px 25px;
+}
+.mascot{font-size:65px;margin-bottom:8px}
+h1{font-size:32px;color:#3978ff;margin:5px 0 10px}
+.subtitle{color:#8492b0;font-weight:bold;font-size:13px}
+.panel{
+ background:white;border:4px solid white;border-radius:27px;
+ padding:25px;box-shadow:0 9px 0 #d4e1ff,0 15px 30px #7289bd22;
+}
+.panel-title{
+ font-size:18px;font-weight:1000;color:#435987;
+ margin-bottom:5px;
+}
+.hint{font-size:13px;color:#95a1bb;margin-bottom:20px}
+label{
+ display:block;margin:19px 0 8px;
+ color:#53678f;font-weight:900;font-size:13px;
+}
+select{
+ width:100%;padding:15px;border-radius:14px;
+ background:#f5f8ff;color:#35476e;
+ border:2px solid #dce6ff;font-size:15px;font-weight:bold;
+ outline:none;
+}
+select:focus{border-color:#76a9ff}
+select:disabled{opacity:.55}
+.difficulty{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:9px;
+}
+.difficulty label{
+ margin:0;cursor:pointer;text-align:center;
+ border:2px solid #e1e8fa;border-radius:13px;
+ padding:13px 5px;background:#f7f9ff;font-size:12px;
+}
+.difficulty input{accent-color:#3978ff;margin-right:4px}
+.difficulty label:has(input:checked){
+ background:#e5efff;border-color:#6d9dff;color:#3266ce;
+}
+button{
+ width:100%;margin-top:25px;padding:17px;
+ border:0;border-radius:16px;
+ background:linear-gradient(100deg,#4388ff,#48cfff);
+ color:white;font-size:17px;font-weight:1000;
+ cursor:pointer;box-shadow:0 6px 0 #2862c7;
+}
+button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+button:not(:disabled):active{transform:translateY(4px);box-shadow:0 2px 0 #2862c7}
+.status{
+ text-align:center;color:#8393b3;
+ margin-top:17px;font-size:13px;font-weight:bold;
+}
+.footer{text-align:center;color:#9aa6bf;font-size:11px;margin-top:30px}
+@media(max-width:450px){
+ body{padding:14px}
+ .panel{padding:19px}
+ h1{font-size:27px}
+ .mascot{font-size:55px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="top">
+  <div class="logo">🎮 QUIZ BATTLE</div>
+  <a class="back" href="/dashboard.html">← HOME</a>
+ </div>
+
+ <div class="hero">
+  <div class="mascot">🧙‍♂️</div>
+  <h1>QUIZ ADVENTURE!</h1>
+  <p class="subtitle">GRADE 8 • DEPED MATATAG CURRICULUM</p>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">🌟 BUILD YOUR CHALLENGE</div>
+  <p class="hint">Choose your subject and get ready to play!</p>
+
+  <label for="subject">📚 SUBJECT</label>
+  <select id="subject">
+   <option value="">Loading subjects...</option>
+  </select>
+
+  <label for="quarter">🗓️ QUARTER</label>
+  <select id="quarter" disabled>
+   <option value="">Select subject first</option>
+  </select>
+
+  <label for="category">📖 LESSON / TOPIC</label>
+  <select id="category" disabled>
+   <option value="">Select quarter first</option>
+  </select>
+
+  <label>⚡ DIFFICULTY</label>
+  <div class="difficulty">
+   <label><input type="radio" name="difficulty" value="easy" checked> EASY</label>
+   <label><input type="radio" name="difficulty" value="medium"> MEDIUM</label>
+   <label><input type="radio" name="difficulty" value="hard"> HARD</label>
+  </div>
+
+  <button id="start" disabled>🚀 START QUIZ!</button>
+  <p class="status" id="status">Loading quiz database...</p>
+ </div>
+
+ <div class="footer">🎮 QUIZ BATTLE • KNOWLEDGE IS POWER!</div>
+</div>
+
+<script>
+let database;
+
+const subjectSelect=document.getElementById("subject");
+const quarterSelect=document.getElementById("quarter");
+const categorySelect=document.getElementById("category");
+const startButton=document.getElementById("start");
+const statusText=document.getElementById("status");
+
+async function loadDatabase(){
+ try{
+  const me=await fetch("/api/me");
+  if(!me.ok){location.href="/auth.html";return;}
+
+  const response=await fetch("/api/categories");
+  if(!response.ok)throw new Error("Could not load categories");
+
+  database=await response.json();
+  subjectSelect.innerHTML='<option value="">Choose subject</option>';
+
+  database.subjects.forEach(subject=>{
+   const option=document.createElement("option");
+   option.value=subject.id;
+   option.textContent=subject.icon+" "+subject.name;
+   subjectSelect.appendChild(option);
+  });
+
+  statusText.textContent="🌟 Database loaded successfully!";
+ }catch(error){
+  statusText.textContent=error.message;
+ }
+}
+
+subjectSelect.addEventListener("change",()=>{
+ const subject=database.subjects.find(s=>s.id===subjectSelect.value);
+
+ quarterSelect.innerHTML='<option value="">Choose quarter</option>';
+ categorySelect.innerHTML='<option value="">Choose lesson</option>';
+ categorySelect.disabled=true;
+ startButton.disabled=true;
+
+ if(!subject){
+  quarterSelect.disabled=true;
+  return;
+ }
+
+ subject.quarters.forEach(q=>{
+  const option=document.createElement("option");
+  option.value=q.id;
+  option.textContent=q.name;
+  quarterSelect.appendChild(option);
+ });
+
+ quarterSelect.disabled=false;
+});
+
+quarterSelect.addEventListener("change",()=>{
+ const subject=database.subjects.find(s=>s.id===subjectSelect.value);
+ const quarter=subject.quarters.find(q=>q.id===quarterSelect.value);
+
+ categorySelect.innerHTML='<option value="">Choose lesson</option>';
+
+ if(!quarter){
+  categorySelect.disabled=true;
+  startButton.disabled=true;
+  return;
+ }
+
+ quarter.lessons.forEach(lesson=>{
+  const option=document.createElement("option");
+  option.value=lesson.id;
+  option.textContent=lesson.name;
+  categorySelect.appendChild(option);
+ });
+
+ categorySelect.disabled=false;
+});
+
+categorySelect.addEventListener("change",()=>{
+ startButton.disabled=!categorySelect.value;
+});
+
+startButton.addEventListener("click",()=>{
+ const difficulty=document.querySelector('input[name="difficulty"]:checked').value;
+
+ const params=new URLSearchParams({
+  subject:subjectSelect.value,
+  quarter:quarterSelect.value,
+  categoryId:categorySelect.value,
+  difficulty:difficulty
+ });
+
+ location.href="/play-quiz.html?"+params.toString();
+});
+
+loadDatabase();
+</script>
+</body>
+</html>

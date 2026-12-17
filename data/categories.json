@@ -1,0 +1,153 @@
+{
+  "grade": 8,
+  "curriculum": "Philippines DepEd MATATAG",
+  "subjects": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "icon": "➗",
+      "quarters": [
+        {
+          "id": "math_q1",
+          "name": "Quarter 1",
+          "lessons": [
+            {"id":"math_mean","name":"Measures of Central Tendency"},
+            {"id":"math_algebra","name":"Algebraic Expressions"},
+            {"id":"math_monomials","name":"Monomials, Binomials and Multinomials"},
+            {"id":"math_exponents","name":"Laws of Exponents"},
+            {"id":"math_products","name":"Special Products"},
+            {"id":"math_factoring","name":"Factoring Polynomials"},
+            {"id":"math_rational","name":"Rational Algebraic Expressions"},
+            {"id":"math_sequences","name":"Patterns and Sequences"}
+          ]
+        },
+        {
+          "id": "math_q2",
+          "name": "Quarter 2",
+          "lessons": [
+            {"id":"math_coordinates","name":"Cartesian Coordinate Plane"},
+            {"id":"math_distance","name":"Distance and Midpoint"},
+            {"id":"math_pyramids","name":"Volume of Pyramids"},
+            {"id":"math_cones_spheres","name":"Volume of Cones and Spheres"},
+            {"id":"math_pythagorean","name":"Pythagorean Theorem"},
+            {"id":"math_triangle_inequality","name":"Triangle Inequality Theorems"},
+            {"id":"math_finance","name":"Earning, Profit and Loss"},
+            {"id":"math_best_buys","name":"Best Buys and Installment Plans"}
+          ]
+        },
+        {
+          "id": "math_q3",
+          "name": "Quarter 3",
+          "lessons": [
+            {"id":"math_linear_one","name":"Linear Equations in One Variable"},
+            {"id":"math_equation_problems","name":"Problems Involving Linear Equations"},
+            {"id":"math_inequalities_one","name":"Linear Inequalities in One Variable"},
+            {"id":"math_number_line","name":"Graphing Inequalities on a Number Line"},
+            {"id":"math_two_variables","name":"Linear Equations in Two Variables"},
+            {"id":"math_slope","name":"Slope and Intercepts"},
+            {"id":"math_line_equations","name":"Finding Equations of Lines"},
+            {"id":"math_graph_lines","name":"Graphing Linear Equations"},
+            {"id":"math_systems","name":"Systems of Linear Equations"},
+            {"id":"math_system_graph","name":"Solving Systems by Graphing"},
+            {"id":"math_system_algebra","name":"Solving Systems Algebraically"},
+            {"id":"math_system_types","name":"Types of Systems and Their Solutions"},
+            {"id":"math_inequalities_two","name":"Linear Inequalities in Two Variables"}
+          ]
+        },
+        {
+          "id": "math_q4",
+          "name": "Quarter 4",
+          "lessons": [
+            {"id":"math_range","name":"Range"},
+            {"id":"math_mean_deviation","name":"Mean Deviation"},
+            {"id":"math_standard_deviation","name":"Standard Deviation"},
+            {"id":"math_graphs","name":"Interpreting and Analyzing Graphs"},
+            {"id":"math_primary_secondary","name":"Primary and Secondary Data"},
+            {"id":"math_experimental_probability","name":"Experimental Probability"},
+            {"id":"math_theoretical_probability","name":"Theoretical Probability"},
+            {"id":"math_sample_space","name":"Sample Space and Events"},
+            {"id":"math_counting","name":"Fundamental Counting Principle"},
+            {"id":"math_combined_events","name":"Combined Events and Tree Diagrams"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "icon": "📚",
+      "quarters": [
+        {
+          "id": "english_q1",
+          "name": "Quarter 1",
+          "lessons": [
+            {"id":"eng_conflict","name":"Types of Conflict"},
+            {"id":"eng_character","name":"Character and Characterization"},
+            {"id":"eng_plot","name":"Plot and Narrative Structure"},
+            {"id":"eng_poetry","name":"Poetry, Rhyme and Meter"},
+            {"id":"eng_diction","name":"Diction, Tone and Mood"},
+            {"id":"eng_figures","name":"Figures of Speech and Sound Devices"},
+            {"id":"eng_context","name":"Biographical, Historical and Sociocultural Context"},
+            {"id":"eng_point_view","name":"Point of View and Narrative Techniques"},
+            {"id":"eng_literary_writing","name":"Literary Composition and Revision"}
+          ]
+        },
+        {
+          "id": "english_q2",
+          "name": "Quarter 2",
+          "lessons": [
+            {"id":"eng_persuasive","name":"Persuasive Texts"},
+            {"id":"eng_diction_style","name":"Diction and Style"},
+            {"id":"eng_transition","name":"Transition Devices"},
+            {"id":"eng_visual","name":"Visual Elements and Multimodal Texts"},
+            {"id":"eng_evidence","name":"Evidence and Counterclaims"},
+            {"id":"eng_fact_opinion","name":"Facts, Claims and Opinions"},
+            {"id":"eng_claims","name":"Claims of Fact, Value and Policy"},
+            {"id":"eng_propaganda","name":"Propaganda Techniques"},
+            {"id":"eng_ethos_logos_pathos","name":"Ethos, Logos and Pathos"},
+            {"id":"eng_author_audience","name":"Author's Purpose and Target Audience"},
+            {"id":"eng_quote_paraphrase","name":"Quoting, Paraphrasing and Summarizing"},
+            {"id":"eng_thesis","name":"Thesis and Main Ideas"},
+            {"id":"eng_persuasive_writing","name":"Persuasive Writing and Revision"}
+          ]
+        },
+        {
+          "id": "english_q3",
+          "name": "Quarter 3",
+          "lessons": [
+            {"id":"eng_editorials","name":"Opinion Editorials"},
+            {"id":"eng_sports","name":"Sports News and Features"},
+            {"id":"eng_scitech","name":"Science and Technology Articles"},
+            {"id":"eng_journalistic","name":"Journalistic Text Structures"},
+            {"id":"eng_journalistic_language","name":"Diction, Style and Transitions"},
+            {"id":"eng_inference","name":"Inference and Conclusions"},
+            {"id":"eng_visual_news","name":"Photographs, Cartoons and Visual Texts"},
+            {"id":"eng_credibility","name":"Credibility and Accuracy of Information"},
+            {"id":"eng_journalistic_evidence","name":"Textual Evidence and Sources"},
+            {"id":"eng_media_ethics","name":"Journalistic Standards and Ethics"},
+            {"id":"eng_journalistic_writing","name":"Writing and Revising Journalistic Texts"}
+          ]
+        },
+        {
+          "id": "english_q4",
+          "name": "Quarter 4",
+          "lessons": [
+            {"id":"eng_expository","name":"Expository Essays"},
+            {"id":"eng_academic_language","name":"Academic and Technical Vocabulary"},
+            {"id":"eng_definitions","name":"Conceptual and Operational Definitions"},
+            {"id":"eng_research_evidence","name":"Research Evidence and Counterclaims"},
+            {"id":"eng_evaluate_claims","name":"Evaluating Claims"},
+            {"id":"eng_research_sources","name":"Quoting, Paraphrasing and Summarizing"},
+            {"id":"eng_outline","name":"Outlining and Organizing Information"},
+            {"id":"eng_expository_writing","name":"Expository Essay Writing"},
+            {"id":"eng_letter","name":"Letters of Inquiry"},
+            {"id":"eng_formal_informal","name":"Formal and Informal Correspondence"},
+            {"id":"eng_register","name":"Tone, Register and Politeness"},
+            {"id":"eng_letter_writing","name":"Writing and Revising Letters"}
+          ]
+        }
+      ]
+    }
+  ],
+  "difficulties": ["easy", "medium", "hard"]
+}
