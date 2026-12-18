@@ -523,7 +523,7 @@ socket.on("submit-battle-answer", (choice, callback) => {
     }
 
     room.answered.add(userId);
-
+console.log("BATTLE ANSWERS:", room.answered.size, "/", room.players.size);
     callback({ ok: true, correct });
 
     if (room.answered.size === room.players.size) {
