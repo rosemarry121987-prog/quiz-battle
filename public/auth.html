@@ -97,6 +97,7 @@ message.textContent="Connecting...";
 try{
 const response=await fetch("/api/"+submittedMode,{
 method:"POST",
+credentials:"same-origin",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({username,password})
 });
