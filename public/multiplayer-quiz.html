@@ -23,8 +23,13 @@ button:hover:not(:disabled){background:#0284c7}
 <div class="container">
 <h1>⚡ QUIZ BATTLE</h1>
 <p id="progress">Connecting...</p>
+<p id="timer">⏱️ 15s</p>
 <h2 id="question">Waiting for battle...</h2>
 <div id="options"></div>
+<div id="powerups" style="display:flex;gap:10px;margin-top:15px">
+ <button id="doubleXP">⚡ Double XP</button>
+ <button id="fiftyFifty">✂️ 50/50</button>
+</div>
 <p id="status">Waiting for players...</p>
 <div id="scores"></div>
 </div>
@@ -35,12 +40,39 @@ const socket=io();
 const roomCode=new URLSearchParams(location.search).get("room");
 
 const progress=document.getElementById("progress");
+const timerText=document.getElementById("timer");
+let countdown=null;
 const questionText=document.getElementById("question");
 const optionsBox=document.getElementById("options");
 const statusText=document.getElementById("status");
 const scoresBox=document.getElementById("scores");
 
 let answered=false;
+
+const doubleXPButton=document.getElementById("doubleXP");
+const fiftyFiftyButton=document.getElementById("fiftyFifty");
+
+doubleXPButton.onclick=()=>{
+ socket.emit("use-power-up","doubleXP",result=>{
+  statusText.textContent=result?.message||"Power-up failed.";
+  if(result?.ok) doubleXPButton.disabled=true;
+ });
+};
+
+fiftyFiftyButton.onclick=()=>{
+ socket.emit("use-power-up","fiftyFifty",result=>{
+  statusText.textContent=result?.message||"Power-up failed.";
+  if(result?.ok) fiftyFiftyButton.disabled=true;
+ });
+};
+
+socket.on("fifty-fifty",data=>{
+ (data.removeIndices||[]).forEach(index=>{
+  const button=optionsBox.children[index];
+  if(button) button.disabled=true;
+ });
+});
+
 
 socket.on("connect",()=>{
  progress.textContent="Connecting to battle...";
@@ -61,6 +93,15 @@ socket.on("connect_error",error=>{
 });
 
 socket.on("battle-question",data=>{
+ if(countdown) clearInterval(countdown);
+ let remaining=data.duration || 15;
+ timerText.textContent="⏱️ "+remaining+"s";
+ countdown=setInterval(()=>{
+  remaining--;
+  timerText.textContent="⏱️ "+Math.max(remaining,0)+"s";
+  if(remaining<=0) clearInterval(countdown);
+ },1000);
+
  answered=false;
  progress.textContent="Question "+data.index+" / "+data.total;
  questionText.textContent=data.question;
@@ -88,25 +129,31 @@ socket.on("battle-question",data=>{
  });
 });
 
-socket.on("battle-question-result",data=>{
- scoresBox.innerHTML="<h3>Scores</h3>";
- data.scores.forEach(([id,score])=>{
+function renderLeaderboard(players, heading) {
+ scoresBox.innerHTML="<h3>"+heading+"</h3>";
+
+ (players || []).forEach((player,index)=>{
   const p=document.createElement("p");
-  p.textContent="Player "+id+": "+score+" points";
+  p.textContent=(index+1)+". "+player.username+" — "+player.score+" points | +"+player.xpEarned+" XP";
   scoresBox.appendChild(p);
  });
+}
+
+socket.on("battle-question-result",data=>{
+ renderLeaderboard(data.players,"🏆 Live Scores");
+});
+
+socket.on("battle-leaderboard",data=>{
+ renderLeaderboard(data.players,"⚡ Live Leaderboard");
 });
 
 socket.on("battle-finished",data=>{
+ if(countdown) clearInterval(countdown);
+ timerText.textContent="⏱️ Finished";
  questionText.textContent="🏆 BATTLE FINISHED!";
  optionsBox.innerHTML="";
  statusText.textContent="Thanks for playing!";
- scoresBox.innerHTML="<h3>Final Scores</h3>";
- data.scores.forEach(([id,score])=>{
-  const p=document.createElement("p");
-  p.textContent="Player "+id+": "+score+" points";
-  scoresBox.appendChild(p);
- });
+ renderLeaderboard(data.players,"🏆 Final Scores");
 });
 </script>
 </body>

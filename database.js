@@ -24,6 +24,13 @@ async function initializeDatabase() {
         )
     `);
 
+    await pool.query(`
+        ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS losses INTEGER NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS correct_answers INTEGER NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS total_answers INTEGER NOT NULL DEFAULT 0
+    `);
+
     console.log("PostgreSQL users table ready.");
 }
 
