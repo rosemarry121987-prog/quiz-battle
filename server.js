@@ -379,7 +379,7 @@ if (selectedSettings.categoryId)
 
 if (selectedSettings.difficulty)
     questions = questions.filter(q => q.difficulty === selectedSettings.difficulty);
-
+console.log("MATCHING QUESTIONS:", questions.length);
 if (questions.length === 0) {
     return callback({ ok: false, message: "No questions found for these settings." });
 }
