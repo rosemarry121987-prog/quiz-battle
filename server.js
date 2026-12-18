@@ -274,26 +274,7 @@ user.level = updated.rows[0].level;
         res.status(500).json({ message: "Could not check answer." });
     }
 });
-const selectedSettings = settings || {};
-let questions = getQuestions();
 
-if (selectedSettings.subject)
-    questions = questions.filter(q => q.subject === selectedSettings.subject);
-
-if (selectedSettings.quarter)
-    questions = questions.filter(q => q.quarter === selectedSettings.quarter);
-
-if (selectedSettings.categoryId)
-    questions = questions.filter(q => q.categoryId === selectedSettings.categoryId);
-
-if (selectedSettings.difficulty)
-    questions = questions.filter(q => q.difficulty === selectedSettings.difficulty);
-
-if (questions.length === 0) {
-    return callback({ ok: false, message: "No questions found for these settings." });
-}
-
-questions = questions.sort(() => Math.random() - 0.5).slice(0, 10);
 const rooms = new Map();
 
 io.use(async (socket, next) => {
@@ -381,18 +362,38 @@ io.on("connection", socket => {
     socket.on("create-room", (settings, callback) => {
         leaveRoom(socket);
 
-        const room = {
+const selectedSettings = settings || {};
+let questions = getQuestions();
+
+if (selectedSettings.subject)
+    questions = questions.filter(q => q.subject === selectedSettings.subject);
+
+if (selectedSettings.quarter)
+    questions = questions.filter(q => q.quarter === selectedSettings.quarter);
+
+if (selectedSettings.categoryId)
+    questions = questions.filter(q => q.categoryId === selectedSettings.categoryId);
+
+if (selectedSettings.difficulty)
+    questions = questions.filter(q => q.difficulty === selectedSettings.difficulty);
+
+if (questions.length === 0) {
+    return callback({ ok: false, message: "No questions found for these settings." });
+}
+
+questions = questions.sort(() => Math.random() - 0.5).slice(0, 10);
+
+const code = makeRoomCode();
+  
+      const room = {
     host: socket.id,
     started: false,
     players: new Map(),
     settings: selectedSettings,
-questions: questions,
-currentQuestion: 0,
-scores: new Map(),
-answered: new Set(),
-    questions: [],
+    questions: questions,
     currentQuestion: 0,
-    scores: new Map()
+    scores: new Map(),
+    answered: new Set()
 };
 
         room.players.set(socket.data.userId, {

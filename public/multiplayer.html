@@ -124,6 +124,12 @@ input:focus{border-color:#76a9ff}
  <button id="startButton" onclick="startBattle()" hidden>⚡ START BATTLE</button>
 </div>
 
+<div class="panel" id="quizPanel" hidden>
+ <h2 id="questionText">Question</h2>
+ <div id="answerButtons"></div>
+ <p id="questionStatus"></p>
+ <p id="scoreBoard"></p>
+</div>
 <p id="message"></p>
 <div class="footer">🎮 QUIZ BATTLE • KNOWLEDGE IS POWER!</div>
 </div>
@@ -201,8 +207,50 @@ socket.on("room-updated",data=>{
 });
 socket.on("battle-started", data => {
     if(data.code === roomCode) {
-        location.href = "/multiplayer-quiz.html?room=" + encodeURIComponent(roomCode);
+        document.getElementById("lobby").hidden = true;
+        document.getElementById("quizPanel").hidden = false;
+        document.getElementById("questionStatus").textContent = "⚡ Battle started!";
     }
+});socket.on("battle-question", data => {
+    const questionText = document.getElementById("questionText");
+    const answerButtons = document.getElementById("answerButtons");
+    const questionStatus = document.getElementById("questionStatus");
+
+    questionText.textContent =
+        `Question ${data.index}/${data.total}: ${data.question}`;
+
+    answerButtons.innerHTML = "";
+    questionStatus.textContent = "Choose your answer!";
+
+    data.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.textContent = option;
+
+        button.onclick = () => {
+            answerButtons.querySelectorAll("button").forEach(b => b.disabled = true);
+
+            socket.emit("submit-battle-answer", index, result => {
+                questionStatus.textContent = result?.ok
+                    ? (result.correct ? "✅ Correct!" : "❌ Incorrect!")
+                    : (result?.message || "Answer failed.");
+            });
+        };
+
+        answerButtons.appendChild(button);
+    });
+});
+
+socket.on("battle-question-result", data => {
+    document.getElementById("scoreBoard").textContent =
+        "Scores: " + data.scores.map(([id, score]) => `${id}: ${score}`).join(" | ");
+});
+
+socket.on("battle-finished", data => {
+    document.getElementById("questionText").textContent = "🏆 BATTLE FINISHED!";
+    document.getElementById("answerButtons").innerHTML = "";
+    document.getElementById("questionStatus").textContent = "Great game!";
+    document.getElementById("scoreBoard").textContent =
+        "Final scores: " + data.scores.map(([id, score]) => `${id}: ${score}`).join(" | ");
 });
 function startBattle(){
  socket.emit("start-battle",result=>{
