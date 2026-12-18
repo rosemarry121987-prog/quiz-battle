@@ -259,6 +259,21 @@ footer{
     <strong id="wins">0</strong>
     <span>WINS</span>
   </div>
+  <div class="stat">
+    <div class="symbol">💔</div>
+    <strong id="losses">0</strong>
+    <span>LOSSES</span>
+  </div>
+  <div class="stat">
+    <div class="symbol">🎯</div>
+    <strong id="accuracy">0%</strong>
+    <span>ACCURACY</span>
+  </div>
+  <div class="stat">
+    <div class="symbol">📝</div>
+    <strong id="totalAnswers">0</strong>
+    <span>QUESTIONS ANSWERED</span>
+  </div>
 </section>
 
 <h2 class="section-title"><span>🎯</span> CHOOSE YOUR GAME</h2>
@@ -298,6 +313,9 @@ async function loadPlayer(){
     document.getElementById('level').textContent=player.level;
     document.getElementById('xp').textContent=player.xp;
     document.getElementById('wins').textContent=player.wins;
+    document.getElementById('losses').textContent=player.losses || 0;
+    document.getElementById('accuracy').textContent=(player.accuracy || 0)+'%';
+    document.getElementById('totalAnswers').textContent=player.totalAnswers || 0;
 
     const currentLevelXP=player.xp%100;
     document.getElementById('progress').style.width=currentLevelXP+'%';

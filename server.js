@@ -44,7 +44,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 async function getUserById(id) {
     const result = await pool.query(
-        "SELECT id, username, password, xp, level, wins FROM users WHERE id = $1",
+        "SELECT id, username, password, xp, level, wins, losses, correct_answers, total_answers FROM users WHERE id = $1",
         [id]
     );
     return result.rows[0] || null;
@@ -52,7 +52,7 @@ async function getUserById(id) {
 
 async function getUserByUsername(username) {
     const result = await pool.query(
-        "SELECT id, username, password, xp, level, wins FROM users WHERE LOWER(username) = LOWER($1)",
+        "SELECT id, username, password, xp, level, wins, losses, correct_answers, total_answers FROM users WHERE LOWER(username) = LOWER($1)",
         [username]
     );
     return result.rows[0] || null;
@@ -166,7 +166,13 @@ app.get("/api/me", requireLogin, async (req, res) => {
             username: user.username,
             xp: user.xp,
             level: user.level,
-            wins: user.wins
+            wins: user.wins,
+            losses: user.losses || 0,
+            correctAnswers: user.correct_answers || 0,
+            totalAnswers: user.total_answers || 0,
+            accuracy: user.total_answers
+                ? Math.round((user.correct_answers / user.total_answers) * 100)
+                : 0
         });
     } catch (error) {
         console.error(error);
@@ -359,6 +365,95 @@ function makeRoomCode() {
     return code;
 }
 
+function getBattleStandings(room) {
+    return [...room.players.entries()]
+        .map(([userId, player]) => ({
+            username: player.username,
+            score: room.scores.get(userId) || 0,
+            xpEarned: room.xpEarned.get(userId) || 0
+        }))
+        .sort((a, b) => b.score - a.score);
+}
+
+function sendBattleQuestion(code, room) {
+    clearTimeout(room.questionTimer);
+    room.questionResolved = false;
+    room.questionStartedAt = Date.now();
+
+    const question = room.questions[room.currentQuestion];
+
+    io.to(code).emit("battle-question", {
+        id: question.id,
+        question: question.question,
+        options: question.options,
+        index: room.currentQuestion + 1,
+        total: room.questions.length,
+        duration: 15
+    });
+
+    room.questionTimer = setTimeout(() => {
+        if (!room.started || room.questionResolved) return;
+
+        room.questionResolved = true;
+
+        for (const userId of room.players.keys()) {
+            room.answered.add(userId);
+        }
+
+        io.to(code).emit("battle-question-result", {
+            players: getBattleStandings(room),
+            timedOut: true
+        });
+
+        io.to(code).emit("battle-leaderboard", {
+            players: getBattleStandings(room)
+        });
+
+        advanceBattleQuestion(code, room);
+    }, 15000);
+}
+
+async function advanceBattleQuestion(code, room) {
+    clearTimeout(room.questionTimer);
+    room.questionTimer = null;
+
+    room.currentQuestion++;
+
+    if (room.currentQuestion >= room.questions.length) {
+        room.started = false;
+
+        const standings = getBattleStandings(room);
+        const highestScore = standings[0]?.score ?? 0;
+
+        try {
+            await Promise.all(
+                [...room.players.keys()].map(userId => {
+                    const score = room.scores.get(userId) || 0;
+                    const won = score === highestScore;
+
+                    return pool.query(
+                        `UPDATE users
+                         SET wins = wins + $1,
+                             losses = losses + $2
+                         WHERE id = $3`,
+                        [won ? 1 : 0, won ? 0 : 1, userId]
+                    );
+                })
+            );
+        } catch (error) {
+            console.error("Battle results error:", error);
+        }
+
+        io.to(code).emit("battle-finished", {
+            players: standings
+        });
+        return;
+    }
+
+    room.answered.clear();
+    sendBattleQuestion(code, room);
+}
+
 io.on("connection", socket => {
     console.log("Player connected:", socket.data.username);
 
@@ -394,7 +489,12 @@ const code = makeRoomCode();
     questions: questions,
     currentQuestion: 0,
     scores: new Map(),
-    answered: new Set()
+    answered: new Set(),
+    xpEarned: new Map(),
+    powerUps: new Map(),
+    questionTimer: null,
+    questionStartedAt: null,
+    questionResolved: false
 };
 
         room.players.set(socket.data.userId, {
@@ -519,23 +619,61 @@ room.answered.clear();
 
 for (const userId of room.players.keys()) {
     room.scores.set(userId, 0);
+    room.xpEarned.set(userId, 0);
+    room.powerUps.set(userId, {
+        doubleXP: true,
+        fiftyFifty: true
+    });
 }
-
-const firstQuestion = room.questions[0];
 
 io.to(code).emit("battle-started", { code });
 
-io.to(code).emit("battle-question", {
-    id: firstQuestion.id,
-    question: firstQuestion.question,
-    options: firstQuestion.options,
-    index: 1,
-    total: room.questions.length
-});
+sendBattleQuestion(code, room);
 
 callback({ ok: true });
     });
-socket.on("submit-battle-answer", (choice, callback) => {
+socket.on("use-power-up", (type, callback) => {
+    const code = socket.data.roomCode;
+    const room = rooms.get(code);
+    const userId = socket.data.userId;
+
+    if (!room || !room.started || room.questionResolved) {
+        return callback({ ok: false, message: "Battle is not active." });
+    }
+
+    const powers = room.powerUps.get(userId);
+
+    if (!powers || !powers[type]) {
+        return callback({ ok: false, message: "Power-up already used or unavailable." });
+    }
+
+    if (room.answered.has(userId)) {
+        return callback({ ok: false, message: "You already answered." });
+    }
+
+    powers[type] = false;
+
+    if (type === "doubleXP") {
+        powers.doubleXPActive = true;
+        return callback({ ok: true, message: "Double XP activated!" });
+    }
+
+    if (type === "fiftyFifty") {
+        const question = room.questions[room.currentQuestion];
+        const incorrect = question.options
+            .map((option, index) => index)
+            .filter(index => index !== question.answer)
+            .slice(0, 2);
+
+        socket.emit("fifty-fifty", { removeIndices: incorrect });
+        return callback({ ok: true, message: "50/50 activated!" });
+    }
+
+    powers[type] = true;
+    return callback({ ok: false, message: "Unknown power-up." });
+});
+
+socket.on("submit-battle-answer", async (choice, callback) => {
     const code = socket.data.roomCode;
     const room = rooms.get(code);
 
@@ -557,40 +695,65 @@ socket.on("submit-battle-answer", (choice, callback) => {
 
     const correct = choice === question.answer;
 
+    let xpEarned = 0;
+
+    try {
+        await pool.query(
+            `UPDATE users
+             SET total_answers = total_answers + 1,
+                 correct_answers = correct_answers + $1
+             WHERE id = $2`,
+            [correct ? 1 : 0, userId]
+        );
+    } catch (error) {
+        console.error("Battle statistics error:", error);
+        return callback({ ok: false, message: "Could not save answer statistics." });
+    }
+
     if (correct) {
         room.scores.set(userId, (room.scores.get(userId) || 0) + 1);
+        const powers = room.powerUps.get(userId);
+        xpEarned = powers?.doubleXPActive ? 20 : 10;
+
+        if (powers) {
+            powers.doubleXPActive = false;
+        }
+
+        try {
+            await pool.query(
+                `UPDATE users
+                 SET xp = xp + $1,
+                     level = FLOOR((xp + $1)::numeric / 100)::integer + 1
+                 WHERE id = $2`,
+                [xpEarned, userId]
+            );
+
+            room.xpEarned.set(
+                userId,
+                (room.xpEarned.get(userId) || 0) + xpEarned
+            );
+        } catch (error) {
+            console.error("Battle XP error:", error);
+            return callback({ ok: false, message: "Could not save XP." });
+        }
     }
 
     room.answered.add(userId);
 console.log("BATTLE ANSWERS:", room.answered.size, "/", room.players.size);
-    callback({ ok: true, correct });
+    callback({ ok: true, correct, xpEarned });
 
-    if (room.answered.size === room.players.size) {
+    if (room.answered.size === room.players.size && !room.questionResolved) {
+        room.questionResolved = true;
+
         io.to(code).emit("battle-question-result", {
-            scores: [...room.scores.entries()]
+            players: getBattleStandings(room)
         });
 
-        room.currentQuestion++;
-
-        if (room.currentQuestion >= room.questions.length) {
-            io.to(code).emit("battle-finished", {
-                scores: [...room.scores.entries()]
-            });
-            room.started = false;
-            return;
-        }
-
-        room.answered.clear();
-
-        const next = room.questions[room.currentQuestion];
-
-        io.to(code).emit("battle-question", {
-            id: next.id,
-            question: next.question,
-            options: next.options,
-            index: room.currentQuestion + 1,
-            total: room.questions.length
+        io.to(code).emit("battle-leaderboard", {
+            players: getBattleStandings(room)
         });
+
+        advanceBattleQuestion(code, room);
     }
 });
     socket.on("disconnect", () => {
