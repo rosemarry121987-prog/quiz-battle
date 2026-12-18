@@ -43,7 +43,17 @@ const scoresBox=document.getElementById("scores");
 let answered=false;
 
 socket.on("connect",()=>{
- progress.textContent="Connected • Room "+roomCode;
+ progress.textContent="Connecting to battle...";
+
+ socket.emit("rejoin-battle", roomCode, result=>{
+  if(!result?.ok){
+   statusText.textContent=result?.message||"Could not rejoin battle.";
+   return;
+  }
+
+  progress.textContent="Connected • Room "+roomCode;
+  statusText.textContent="Battle joined!";
+ });
 });
 
 socket.on("connect_error",error=>{

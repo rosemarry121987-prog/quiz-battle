@@ -328,6 +328,9 @@ function leaveRoom(socket) {
 
     if (!room) return;
 
+    // Keep player records during an active battle.
+    if (room.started) return;
+
     room.players.delete(socket.data.userId);
 
     if (room.players.size === 0) {
@@ -452,7 +455,45 @@ const code = makeRoomCode();
         updateRoom(code);
     });
 
-    
+    socket.on("rejoin-battle", (rawCode, callback) => {
+    const code = String(rawCode || "").trim().toUpperCase();
+    const room = rooms.get(code);
+    const userId = socket.data.userId;
+
+    if (!room || !room.started) {
+        return callback({ ok: false, message: "Battle not active." });
+    }
+
+    const player = room.players.get(userId);
+
+    if (!player) {
+        return callback({ ok: false, message: "You are not in this battle." });
+    }
+
+    const oldSocketId = player.socketId;
+
+    player.socketId = socket.id;
+    player.username = socket.data.username;
+
+    if (room.host === oldSocketId) {
+        room.host = socket.id;
+    }
+
+    socket.data.roomCode = code;
+    socket.join(code);
+
+    const question = room.questions[room.currentQuestion];
+
+    socket.emit("battle-question", {
+        id: question.id,
+        question: question.question,
+        options: question.options,
+        index: room.currentQuestion + 1,
+        total: room.questions.length
+    });
+
+    callback({ ok: true });
+});
 
 socket.on("start-battle", callback => {
         const code = socket.data.roomCode;
@@ -574,5 +615,7 @@ async function startServer() {
 }
 
 startServer();
+
+
 
 

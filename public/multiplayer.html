@@ -206,12 +206,12 @@ socket.on("room-updated",data=>{
  if(data.code===roomCode)updatePlayers(data.players,data.host);
 });
 socket.on("battle-started", data => {
-    if(data.code === roomCode) {
-        document.getElementById("lobby").hidden = true;
-        document.getElementById("quizPanel").hidden = false;
-        document.getElementById("questionStatus").textContent = "⚡ Battle started!";
+    if (data.code === roomCode) {
+        location.href = "/multiplayer-quiz.html?room=" + encodeURIComponent(roomCode);
     }
-});socket.on("battle-question", data => {
+});
+
+socket.on("battle-question", data => {
     const questionText = document.getElementById("questionText");
     const answerButtons = document.getElementById("answerButtons");
     const questionStatus = document.getElementById("questionStatus");
