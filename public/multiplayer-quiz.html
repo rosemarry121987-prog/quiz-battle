@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Battle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#101827;color:white;font-family:Arial,sans-serif}
+.container{max-width:650px;margin:40px auto;background:#1e293b;padding:25px;border-radius:18px}
+h1{text-align:center;color:#38bdf8}
+#progress{text-align:center;color:#94a3b8}
+#question{font-size:22px;margin:25px 0}
+#options{display:grid;gap:12px}
+button{padding:15px;border:0;border-radius:10px;background:#334155;color:white;font-size:16px;cursor:pointer}
+button:disabled{opacity:.6}
+button:hover:not(:disabled){background:#0284c7}
+#status{text-align:center;margin:20px 0;color:#38bdf8}
+#scores{margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>⚡ QUIZ BATTLE</h1>
+<p id="progress">Connecting...</p>
+<h2 id="question">Waiting for battle...</h2>
+<div id="options"></div>
+<p id="status">Waiting for players...</p>
+<div id="scores"></div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();
+const roomCode=new URLSearchParams(location.search).get("room");
+
+const progress=document.getElementById("progress");
+const questionText=document.getElementById("question");
+const optionsBox=document.getElementById("options");
+const statusText=document.getElementById("status");
+const scoresBox=document.getElementById("scores");
+
+let answered=false;
+
+socket.on("connect",()=>{
+ progress.textContent="Connected • Room "+roomCode;
+});
+
+socket.on("connect_error",error=>{
+ statusText.textContent=error.message;
+});
+
+socket.on("battle-question",data=>{
+ answered=false;
+ progress.textContent="Question "+data.index+" / "+data.total;
+ questionText.textContent=data.question;
+ optionsBox.innerHTML="";
+ statusText.textContent="Choose your answer!";
+
+ data.options.forEach((option,index)=>{
+  const button=document.createElement("button");
+  button.textContent=option;
+  button.onclick=()=>{
+   if(answered)return;
+   answered=true;
+   document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
+   statusText.textContent="Answer submitted. Waiting for other players...";
+
+   socket.emit("submit-battle-answer",index,result=>{
+    if(!result?.ok){
+     statusText.textContent=result?.message||"Answer failed.";
+    }else{
+     statusText.textContent=result.correct?"Correct!":"Answer submitted!";
+    }
+   });
+  };
+  optionsBox.appendChild(button);
+ });
+});
+
+socket.on("battle-question-result",data=>{
+ scoresBox.innerHTML="<h3>Scores</h3>";
+ data.scores.forEach(([id,score])=>{
+  const p=document.createElement("p");
+  p.textContent="Player "+id+": "+score+" points";
+  scoresBox.appendChild(p);
+ });
+});
+
+socket.on("battle-finished",data=>{
+ questionText.textContent="🏆 BATTLE FINISHED!";
+ optionsBox.innerHTML="";
+ statusText.textContent="Thanks for playing!";
+ scoresBox.innerHTML="<h3>Final Scores</h3>";
+ data.scores.forEach(([id,score])=>{
+  const p=document.createElement("p");
+  p.textContent="Player "+id+": "+score+" points";
+  scoresBox.appendChild(p);
+ });
+});
+</script>
+</body>
+</html>

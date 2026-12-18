@@ -100,7 +100,7 @@ input:focus{border-color:#76a9ff}
  <div class="icon">🏰</div>
  <h3>CREATE YOUR ROOM</h3>
  <p>Become the host and invite your friends to join your quiz adventure!</p>
- <button onclick="createRoom()">＋ CREATE ROOM</button>
+ <button onclick="location.href='/select-multiplayer.html'">＋ CREATE ROOM</button>
 </div>
 
 <div class="panel">
@@ -134,7 +134,16 @@ const socket=io();
 let roomCode="";
 
 function createRoom(){
- socket.emit("create-room",result=>{
+ const params=new URLSearchParams(location.search);
+
+ const settings={
+  subject:params.get("subject"),
+  quarter:params.get("quarter"),
+  categoryId:params.get("categoryId"),
+  difficulty:params.get("difficulty")
+ };
+
+ socket.emit("create-room",settings,result=>{
   if(!result||!result.ok){
    message(result?.message||"Could not create room.");
    return;
@@ -190,7 +199,11 @@ function message(text){
 socket.on("room-updated",data=>{
  if(data.code===roomCode)updatePlayers(data.players,data.host);
 });
-
+socket.on("battle-started", data => {
+    if(data.code === roomCode) {
+        location.href = "/multiplayer-quiz.html?room=" + encodeURIComponent(roomCode);
+    }
+});
 function startBattle(){
  socket.emit("start-battle",result=>{
   message(result?.ok?"⚡ Battle starting!":result?.message||"Could not start.");

@@ -274,7 +274,26 @@ user.level = updated.rows[0].level;
         res.status(500).json({ message: "Could not check answer." });
     }
 });
+const selectedSettings = settings || {};
+let questions = getQuestions();
 
+if (selectedSettings.subject)
+    questions = questions.filter(q => q.subject === selectedSettings.subject);
+
+if (selectedSettings.quarter)
+    questions = questions.filter(q => q.quarter === selectedSettings.quarter);
+
+if (selectedSettings.categoryId)
+    questions = questions.filter(q => q.categoryId === selectedSettings.categoryId);
+
+if (selectedSettings.difficulty)
+    questions = questions.filter(q => q.difficulty === selectedSettings.difficulty);
+
+if (questions.length === 0) {
+    return callback({ ok: false, message: "No questions found for these settings." });
+}
+
+questions = questions.sort(() => Math.random() - 0.5).slice(0, 10);
 const rooms = new Map();
 
 io.use(async (socket, next) => {
@@ -359,15 +378,22 @@ function makeRoomCode() {
 io.on("connection", socket => {
     console.log("Player connected:", socket.data.username);
 
-    socket.on("create-room", callback => {
+    socket.on("create-room", (settings, callback) => {
         leaveRoom(socket);
 
-        const code = makeRoomCode();
         const room = {
-            host: socket.id,
-            started: false,
-            players: new Map()
-        };
+    host: socket.id,
+    started: false,
+    players: new Map(),
+    settings: selectedSettings,
+questions: questions,
+currentQuestion: 0,
+scores: new Map(),
+answered: new Set(),
+    questions: [],
+    currentQuestion: 0,
+    scores: new Map()
+};
 
         room.players.set(socket.data.userId, {
             socketId: socket.id,
@@ -404,6 +430,7 @@ io.on("connection", socket => {
             return callback({ ok: false, message: "Room is full (8 players max)." });
         }
 
+
         leaveRoom(socket);
 
         room.players.set(socket.data.userId, {
@@ -424,7 +451,9 @@ io.on("connection", socket => {
         updateRoom(code);
     });
 
-    socket.on("start-battle", callback => {
+    
+
+socket.on("start-battle", callback => {
         const code = socket.data.roomCode;
         const room = rooms.get(code);
 
@@ -445,10 +474,85 @@ io.on("connection", socket => {
         }
 
         room.started = true;
-        io.to(code).emit("battle-started", { code });
-        callback({ ok: true });
-    });
+room.currentQuestion = 0;
+room.answered.clear();
 
+for (const userId of room.players.keys()) {
+    room.scores.set(userId, 0);
+}
+
+const firstQuestion = room.questions[0];
+
+io.to(code).emit("battle-started", { code });
+
+io.to(code).emit("battle-question", {
+    id: firstQuestion.id,
+    question: firstQuestion.question,
+    options: firstQuestion.options,
+    index: 1,
+    total: room.questions.length
+});
+
+callback({ ok: true });
+    });
+socket.on("submit-battle-answer", (choice, callback) => {
+    const code = socket.data.roomCode;
+    const room = rooms.get(code);
+
+    if (!room || !room.started) {
+        return callback({ ok: false, message: "Battle not active." });
+    }
+
+    const userId = socket.data.userId;
+
+    if (room.answered.has(userId)) {
+        return callback({ ok: false, message: "Already answered." });
+    }
+
+    const question = room.questions[room.currentQuestion];
+
+    if (!Number.isInteger(choice) || choice < 0 || choice >= question.options.length) {
+        return callback({ ok: false, message: "Invalid answer." });
+    }
+
+    const correct = choice === question.answer;
+
+    if (correct) {
+        room.scores.set(userId, (room.scores.get(userId) || 0) + 1);
+    }
+
+    room.answered.add(userId);
+
+    callback({ ok: true, correct });
+
+    if (room.answered.size === room.players.size) {
+        io.to(code).emit("battle-question-result", {
+            scores: [...room.scores.entries()]
+        });
+
+        room.currentQuestion++;
+
+        if (room.currentQuestion >= room.questions.length) {
+            io.to(code).emit("battle-finished", {
+                scores: [...room.scores.entries()]
+            });
+            room.started = false;
+            return;
+        }
+
+        room.answered.clear();
+
+        const next = room.questions[room.currentQuestion];
+
+        io.to(code).emit("battle-question", {
+            id: next.id,
+            question: next.question,
+            options: next.options,
+            index: room.currentQuestion + 1,
+            total: room.questions.length
+        });
+    }
+});
     socket.on("disconnect", () => {
         leaveRoom(socket);
         console.log("Player disconnected:", socket.data.username);
@@ -469,4 +573,5 @@ async function startServer() {
 }
 
 startServer();
+
 
