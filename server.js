@@ -5,6 +5,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
+const { pool, initializeDatabase } = require("./database");
 const fs = require("fs");
 const path = require("path");
 
@@ -40,12 +41,20 @@ io.engine.use(sessionMiddleware);
 
 app.use(express.static(path.join(__dirname, "public")));
 
-function getUsers() {
-    return JSON.parse(fs.readFileSync(USERS_FILE, "utf8"));
+async function getUserById(id) {
+    const result = await pool.query(
+        "SELECT id, username, password, xp, level, wins FROM users WHERE id = $1",
+        [id]
+    );
+    return result.rows[0] || null;
 }
 
-function saveUsers(users) {
-    fs.writeFileSync(USERS_FILE, JSON.stringify(users, null, 2));
+async function getUserByUsername(username) {
+    const result = await pool.query(
+        "SELECT id, username, password, xp, level, wins FROM users WHERE LOWER(username) = LOWER($1)",
+        [username]
+    );
+    return result.rows[0] || null;
 }
 
 function getCategories() {
@@ -72,43 +81,44 @@ app.post("/api/register", async (req, res) => {
     try {
         const { username, password } = req.body || {};
 
-        if (typeof username !== "string" || typeof password !== "string") {
-            return res.status(400).json({ message: "Enter username and password." });
-        }
-
-        if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-            return res.status(400).json({ message: "Username must be 3-20 characters." });
-        }
-
-        if (password.length < 8 || password.length > 72) {
-            return res.status(400).json({ message: "Password must be 8-72 characters." });
-        }
-
-        const users = getUsers();
-
-        if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
-            return res.status(409).json({ message: "Username already exists." });
+        if (
+            typeof username !== "string" ||
+            typeof password !== "string" ||
+            !/^[a-zA-Z0-9_]{3,20}$/.test(username) ||
+            password.length < 8 ||
+            password.length > 72
+        ) {
+            return res.status(400).json({
+                message: "Invalid username or password."
+            });
         }
 
         const hashedPassword = await bcrypt.hash(password, 12);
 
-        users.push({
-            id: Date.now().toString(),
-            username,
-            password: hashedPassword,
-            xp: 0,
-            level: 1,
-            wins: 0,
-            createdAt: new Date().toISOString()
+        await pool.query(
+            `INSERT INTO users (id, username, password, xp, level, wins)
+             VALUES ($1, $2, $3, 0, 1, 0)`,
+            [Date.now().toString(), username, hashedPassword]
+        );
+
+        res.status(201).json({
+            message: "Account created successfully!"
         });
 
-        saveUsers(users);
-        res.status(201).json({ message: "Account created successfully!" });
     } catch (error) {
+        if (error.code === "23505") {
+            return res.status(409).json({
+                message: "Username already exists."
+            });
+        }
+
         console.error(error);
-        res.status(500).json({ message: "Registration failed." });
+        res.status(500).json({
+            message: "Registration failed."
+        });
     }
 });
+
 
 app.post("/api/login", async (req, res) => {
     try {
@@ -118,9 +128,7 @@ app.post("/api/login", async (req, res) => {
             return res.status(400).json({ message: "Enter username and password." });
         }
 
-        const user = getUsers().find(u =>
-            u.username.toLowerCase() === username.toLowerCase()
-        );
+       const user = await getUserByUsername(username);
 
         if (!user || !(await bcrypt.compare(password, user.password))) {
             return res.status(401).json({ message: "Incorrect username or password." });
@@ -142,21 +150,27 @@ app.post("/api/login", async (req, res) => {
     }
 });
 
-app.get("/api/me", requireLogin, (req, res) => {
-    const user = getUsers().find(u => u.id === req.session.userId);
 
-    if (!user) {
-        return req.session.destroy(() =>
-            res.status(401).json({ message: "Account not found." })
-        );
+app.get("/api/me", requireLogin, async (req, res) => {
+    try {
+        const user = await getUserById(req.session.userId);
+
+        if (!user) {
+            return req.session.destroy(() =>
+                res.status(401).json({ message: "Account not found." })
+            );
+        }
+
+        res.json({
+            username: user.username,
+            xp: user.xp,
+            level: user.level,
+            wins: user.wins
+        });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: "Could not load account." });
     }
-
-    res.json({
-        username: user.username,
-        xp: user.xp,
-        level: user.level,
-        wins: user.wins
-    });
 });
 
 app.post("/api/logout", requireLogin, (req, res) => {
@@ -205,7 +219,7 @@ app.get("/api/questions", requireLogin, (req, res) => {
     }
 });
 
-app.post("/api/quiz/check", requireLogin, (req, res) => {
+app.post("/api/quiz/check", requireLogin, async (req, res) => {
     try {
         const { questionId, choice } = req.body || {};
 
@@ -224,8 +238,7 @@ app.post("/api/quiz/check", requireLogin, (req, res) => {
         }
 
         const correct = choice === question.answer;
-        const users = getUsers();
-        const user = users.find(u => u.id === req.session.userId);
+        const user = await getUserById(req.session.userId);
 
         if (!user) {
             return res.status(401).json({ message: "Account not found." });
@@ -234,10 +247,17 @@ app.post("/api/quiz/check", requireLogin, (req, res) => {
         const oldLevel = user.level || 1;
         const xpEarned = correct ? 10 : 0;
 
-        user.xp = (user.xp || 0) + xpEarned;
-        user.level = Math.floor(user.xp / 100) + 1;
+        const updated = await pool.query(
+    `UPDATE users
+     SET xp = xp + $1,
+         level = FLOOR((xp + $1)::numeric / 100)::integer + 1
+     WHERE id = $2
+     RETURNING xp, level`,
+    [xpEarned, user.id]
+);
 
-        saveUsers(users);
+user.xp = updated.rows[0].xp;
+user.level = updated.rows[0].level;
 
         res.json({
             correct,
@@ -256,16 +276,27 @@ app.post("/api/quiz/check", requireLogin, (req, res) => {
 
 const rooms = new Map();
 
-io.use((socket, next) => {
-    const userId = socket.request.session?.userId;
-    if (!userId) return next(new Error("Please log in first."));
+io.use(async (socket, next) => {
+    try {
+        const userId = socket.request.session?.userId;
 
-    const user = getUsers().find(u => u.id === userId);
-    if (!user) return next(new Error("Account not found."));
+        if (!userId) {
+            return next(new Error("Please log in first."));
+        }
 
-    socket.data.userId = user.id;
-    socket.data.username = user.username;
-    next();
+        const user = await getUserById(userId);
+
+        if (!user) {
+            return next(new Error("Account not found."));
+        }
+
+        socket.data.userId = user.id;
+        socket.data.username = user.username;
+        next();
+    } catch (error) {
+        console.error(error);
+        next(new Error("Authentication failed."));
+    }
 });
 
 function roomPlayers(room) {
@@ -423,6 +454,18 @@ io.on("connection", socket => {
     });
 });
 
-server.listen(PORT, "0.0.0.0", () => {
-    console.log(`QUIZ BATTLE running on port ${PORT}`);
-});
+async function startServer() {
+    try {
+        await initializeDatabase();
+
+        server.listen(PORT, "0.0.0.0", () => {
+            console.log(`QUIZ BATTLE running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error("Could not start server:", error);
+        process.exit(1);
+    }
+}
+
+startServer();
+
