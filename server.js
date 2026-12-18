@@ -374,8 +374,6 @@ if (selectedSettings.subject)
 if (selectedSettings.quarter)
     questions = questions.filter(q => q.quarter === selectedSettings.quarter);
 
-if (selectedSettings.categoryId)
-    questions = questions.filter(q => q.categoryId === selectedSettings.categoryId);
 
 if (selectedSettings.difficulty)
     questions = questions.filter(q => q.difficulty === selectedSettings.difficulty);
@@ -384,7 +382,7 @@ if (questions.length === 0) {
     return callback({ ok: false, message: "No questions found for these settings." });
 }
 
-questions = questions.sort(() => Math.random() - 0.5).slice(0, 10);
+questions = questions.sort(() => Math.random() - 0.5);
 
 const code = makeRoomCode();
   
